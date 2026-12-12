@@ -200,6 +200,7 @@ button,[role="button"]{min-height:44px}
 .award-list li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
 .award-list li span:first-child{color:var(--ink-2)}
 .award-list li span:last-child{font-weight:500;white-space:nowrap;color:var(--gold-2)}
+.award-sub{display:block;margin-top:3px;font-size:12px;line-height:1.7;color:var(--muted)}
 .stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
 .stat div b{display:block;font-family:"Zen Old Mincho",serif;font-size:36px;line-height:1;font-weight:600}
 .stat div span{font-size:12px;letter-spacing:.1em;color:var(--muted)}
