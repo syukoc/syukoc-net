@@ -20,7 +20,21 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Old Mincho",serif;font-weight:300;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Old Mincho",serif;font-weight:300;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased;transition:background 1.2s ease}
+
+/* 時刻で変わる館内の光 */
+body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:screen;transition:background 1.2s ease}
+html[data-time="dawn"]{--bg:#16110a;--bg-2:#1a140c;--gold:#dcba85;--gold-2:#ecca94}
+html[data-time="dawn"] body::before{background:radial-gradient(ellipse 90% 55% at 12% -5%, rgba(255,214,160,.13), transparent 65%)}
+html[data-time="morning"]{--bg:#131109;--bg-2:#17140e}
+html[data-time="morning"] body::before{background:radial-gradient(ellipse 100% 55% at 30% -8%, rgba(255,240,210,.10), transparent 65%)}
+html[data-time="day"]{--bg:#100e0b;--bg-2:#14120e}
+html[data-time="day"] body::before{background:radial-gradient(ellipse 110% 60% at 50% -10%, rgba(255,246,225,.07), transparent 65%)}
+html[data-time="dusk"]{--bg:#170f08;--bg-2:#1c130a;--gold:#e2a862;--gold-2:#f0bc7e}
+html[data-time="dusk"] body::before{background:radial-gradient(ellipse 85% 60% at -5% 18%, rgba(255,170,90,.15), transparent 65%)}
+html[data-time="night"]{--bg:#090705;--bg-2:#0d0b08}
+html[data-time="night"] body::before{background:radial-gradient(ellipse 70% 45% at 50% -6%, rgba(200,163,101,.07), transparent 60%)}
+.time-note{margin-top:16px;font-size:11.5px;letter-spacing:.24em;color:var(--gold)}
 a{color:inherit}
 img{display:block;max-width:100%}
 button,[role="button"]{min-height:44px}
