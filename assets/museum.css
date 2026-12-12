@@ -364,3 +364,48 @@ footer nav a:hover{color:var(--gold-2)}
 @media(max-width:820px){ .artist-room{grid-template-columns:1fr} }
 .artist-room .frame{border:1px solid var(--line-brass);background:#0a0806;padding:10px;border-radius:4px}
 .artist-room .frame img{width:100%;height:auto}
+
+/* 文字のメリハリ — 大きく、太く、大小の差を付ける */
+body{font-weight:400;font-size:17px}
+.h2{font-weight:700;font-size:clamp(32px,5.6vw,50px)}
+.h3{font-size:24px;font-weight:700}
+.label{font-size:12.5px;font-weight:600}
+.lead{font-size:17.5px;line-height:1.9}
+.prose p{font-size:16.5px;line-height:2}
+.philosophy h3{font-size:32px;font-weight:700}
+.philosophy p{font-size:16.5px;line-height:2}
+.bi span{font-size:15px}
+.bi b{font-size:14px}
+.room-head h2{font-size:clamp(30px,5.2vw,46px);font-weight:700}
+.room-head p{font-size:15px}
+.museum-name{font-weight:900}
+.identity-line{font-size:15.5px}
+.plate .t{font-size:17.5px}
+.plate .s{font-size:13px}
+.award-list li{font-size:15.5px;padding:15px 0}
+.news-list li{font-size:15.5px}
+.nav a{font-size:14px}
+.logo small{font-size:10px}
+.btn{font-size:15px;font-weight:600}
+.price-row h3{font-size:17.5px}
+.price-row p{font-size:14px}
+.price{font-size:32px}
+.num-block h3{font-size:24px;font-weight:700}
+.num-block p{font-size:16px;line-height:1.9}
+.card .title{font-size:24px}
+.intro p{font-size:clamp(22px,4vw,34px)}
+footer{font-size:13.5px}
+.time-note{font-size:12.5px}
+.page-hero h1{font-weight:700;font-size:clamp(34px,6.4vw,58px)}
+
+/* 夕の光 — 黄色味の光が差し込む */
+html[data-time="dusk"] body::before{background:
+  linear-gradient(102deg, rgba(255,196,96,.30) 0%, rgba(255,176,76,.14) 30%, transparent 56%),
+  linear-gradient(102deg, transparent 38%, rgba(255,186,92,.12) 46%, transparent 60%),
+  radial-gradient(ellipse 85% 60% at -5% 18%, rgba(255,170,90,.18), transparent 65%)}
+
+/* 夜のスポットライト — 見ている場所を照らす */
+body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+html[data-time="night"] body::after{opacity:1;background:
+  radial-gradient(circle 46vmax at var(--spot-x,50%) var(--spot-y,38%), rgba(255,232,196,.15), rgba(255,232,196,.05) 42%, transparent 68%),
+  radial-gradient(ellipse 120% 90% at 50% 45%, transparent 52%, rgba(0,0,0,.42) 100%)}

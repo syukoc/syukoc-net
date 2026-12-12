@@ -18,6 +18,19 @@
     note.textContent='ただいま、'+label+'で展示しています';
     footer.appendChild(note);
   }
+  // 夜のスポットライトは見ている場所（ポインタ／タッチ）を追う
+  var ticking=false;
+  function spot(x,y){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      document.documentElement.style.setProperty('--spot-x', x+'px');
+      document.documentElement.style.setProperty('--spot-y', y+'px');
+      ticking=false;
+    });
+  }
+  window.addEventListener('pointermove', function(e){ spot(e.clientX, e.clientY); }, {passive:true});
+  window.addEventListener('touchmove', function(e){ var t=e.touches[0]; if(t) spot(t.clientX, t.clientY); }, {passive:true});
+
 })();
 (function(){
   var header=document.getElementById('header');
