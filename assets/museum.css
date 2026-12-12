@@ -22,19 +22,64 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Old Mincho",serif;font-weight:300;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased;transition:background 1.2s ease}
 
-/* 時刻で変わる館内の光 */
+/* 時刻で変わる館内 — 昼は白大理石のイタリアの美術館、夜は黒の展示室 */
 body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:screen;transition:background 1.2s ease}
-html[data-time="dawn"]{--bg:#16110a;--bg-2:#1a140c;--gold:#dcba85;--gold-2:#ecca94}
-html[data-time="dawn"] body::before{background:radial-gradient(ellipse 90% 55% at 12% -5%, rgba(255,214,160,.13), transparent 65%)}
-html[data-time="morning"]{--bg:#131109;--bg-2:#17140e}
-html[data-time="morning"] body::before{background:radial-gradient(ellipse 100% 55% at 30% -8%, rgba(255,240,210,.10), transparent 65%)}
-html[data-time="day"]{--bg:#100e0b;--bg-2:#14120e}
-html[data-time="day"] body::before{background:radial-gradient(ellipse 110% 60% at 50% -10%, rgba(255,246,225,.07), transparent 65%)}
-html[data-time="dusk"]{--bg:#170f08;--bg-2:#1c130a;--gold:#e2a862;--gold-2:#f0bc7e}
-html[data-time="dusk"] body::before{background:radial-gradient(ellipse 85% 60% at -5% 18%, rgba(255,170,90,.15), transparent 65%)}
+.time-note{margin-top:16px;font-size:11.5px;letter-spacing:.24em;color:var(--gold)}
+
+/* 昼の館内（朝・午前・昼）— 白大理石 */
+html[data-time="dawn"],html[data-time="morning"],html[data-time="day"]{
+  --ink:#211c14;--ink-2:#4a4234;--muted:#7d7260;--line:#ddd2bd;
+  --surface:#fffdf6;--surface-2:#faf5ea;--gold:#96742f;--gold-2:#7d5f24;
+  --line-brass:rgba(150,116,47,.42);--dark:#211c14;--cream:#211c14;
+}
+html[data-time="dawn"]{--bg:#f3ecdd;--bg-2:#efe6d3}
+html[data-time="morning"]{--bg:#f6f2e9;--bg-2:#f1ebdd}
+html[data-time="day"]{--bg:#f8f6f0;--bg-2:#f3efe4}
+html[data-time="dawn"] body,html[data-time="morning"] body,html[data-time="day"] body{
+  background-image:
+    linear-gradient(112deg, transparent 44%, rgba(168,156,134,.10) 45.2%, transparent 47%),
+    linear-gradient(64deg, transparent 66%, rgba(168,156,134,.08) 67.2%, transparent 69.5%),
+    linear-gradient(158deg, transparent 78%, rgba(190,176,150,.09) 79.4%, transparent 81.5%),
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255,255,255,.55), transparent 60%);
+  background-attachment:fixed;
+}
+html[data-time="dawn"] body::before{background:radial-gradient(ellipse 90% 55% at 12% -5%, rgba(255,214,160,.20), transparent 65%)}
+html[data-time="morning"] body::before{background:radial-gradient(ellipse 100% 55% at 30% -8%, rgba(255,240,210,.16), transparent 65%)}
+html[data-time="day"] body::before{background:radial-gradient(ellipse 110% 60% at 50% -10%, rgba(255,250,235,.14), transparent 65%)}
+html[data-time="dawn"] .header,html[data-time="morning"] .header,html[data-time="day"] .header{background:rgba(248,245,238,.88)}
+html[data-time="dawn"] .nav .cta,html[data-time="morning"] .nav .cta,html[data-time="day"] .nav .cta{color:var(--ink)}
+html[data-time="dawn"] .entrance,html[data-time="morning"] .entrance,html[data-time="day"] .entrance{background:radial-gradient(ellipse 90% 55% at 50% 0%, #fffdf6 0%, transparent 62%)}
+html[data-time="dawn"] .page-hero,html[data-time="morning"] .page-hero,html[data-time="day"] .page-hero{background:transparent}
+html[data-time="dawn"] .page-hero .eyebrow,html[data-time="morning"] .page-hero .eyebrow,html[data-time="day"] .page-hero .eyebrow{color:var(--gold)}
+html[data-time="dawn"] .today .frame,html[data-time="morning"] .today .frame,html[data-time="day"] .today .frame,
+html[data-time="dawn"] .work .frame,html[data-time="morning"] .work .frame,html[data-time="day"] .work .frame,
+html[data-time="dawn"] .artist-room .frame,html[data-time="morning"] .artist-room .frame,html[data-time="day"] .artist-room .frame,
+html[data-time="dawn"] .chapter .thumb,html[data-time="morning"] .chapter .thumb,html[data-time="day"] .chapter .thumb,
+html[data-time="dawn"] .gallery figure,html[data-time="morning"] .gallery figure,html[data-time="day"] .gallery figure,
+html[data-time="dawn"] .card,html[data-time="morning"] .card,html[data-time="day"] .card,
+html[data-time="dawn"] .photo img,html[data-time="morning"] .photo img,html[data-time="day"] .photo img{
+  background-color:#fffdf7;box-shadow:0 24px 55px rgba(90,74,45,.18)}
+html[data-time="dawn"] .work .frame.matte img,html[data-time="morning"] .work .frame.matte img,html[data-time="day"] .work .frame.matte img,
+html[data-time="dawn"] .chapter .thumb.matte img,html[data-time="morning"] .chapter .thumb.matte img,html[data-time="day"] .chapter .thumb.matte img{background:#f7f2e7}
+html[data-time="dawn"] .btn-ghost,html[data-time="morning"] .btn-ghost,html[data-time="day"] .btn-ghost{border-color:rgba(33,28,20,.35);background:transparent}
+html[data-time="dawn"] .philosophy .label,html[data-time="morning"] .philosophy .label,html[data-time="day"] .philosophy .label{color:var(--gold)}
+html[data-time="dawn"] .bi div,html[data-time="morning"] .bi div,html[data-time="day"] .bi div{border-color:var(--line);background:rgba(255,255,255,.45)}
+html[data-time="dawn"] .bi b,html[data-time="morning"] .bi b,html[data-time="day"] .bi b{color:var(--gold)}
+html[data-time="dawn"] .card .cat,html[data-time="morning"] .card .cat,html[data-time="day"] .card .cat{color:#e8d5a8}
+
+/* 夕の館内 — 琥珀色の移ろい */
+html[data-time="dusk"]{--bg:#241a10;--bg-2:#2b2013;--surface:#2e2317;--surface-2:#362a1b;--ink:#f2e7d0;--ink-2:#d8c8ab;--muted:#ab9a7c;--line:#453723;--gold:#e2a862;--gold-2:#f0bc7e}
+html[data-time="dusk"] body::before{background:radial-gradient(ellipse 85% 60% at -5% 18%, rgba(255,170,90,.16), transparent 65%)}
+
+/* 夜の館内 — 黒の展示室 */
 html[data-time="night"]{--bg:#090705;--bg-2:#0d0b08}
 html[data-time="night"] body::before{background:radial-gradient(ellipse 70% 45% at 50% -6%, rgba(200,163,101,.07), transparent 60%)}
-.time-note{margin-top:16px;font-size:11.5px;letter-spacing:.24em;color:var(--gold)}
+
+/* 展示室ごとの壁の色 — 作品の世界観に合わせる */
+section[aria-label*="静けさ"] .frame{background-image:linear-gradient(rgba(214,188,140,.18),rgba(214,188,140,.18))}
+section[aria-label*="浮遊"] .frame{background-image:linear-gradient(rgba(150,175,200,.18),rgba(150,175,200,.18))}
+section[aria-label*="余韻"] .frame{background-image:linear-gradient(rgba(205,150,120,.18),rgba(205,150,120,.18))}
+.today .frame{background-image:linear-gradient(rgba(214,188,140,.14),rgba(214,188,140,.14))}
 a{color:inherit}
 img{display:block;max-width:100%}
 button,[role="button"]{min-height:44px}

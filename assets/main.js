@@ -1,6 +1,9 @@
 (function(){
   // 光の美術館 — 訪問した時刻で館内の光が変わる
   var h=new Date().getHours();
+  var q=new URLSearchParams(location.search).get('time');
+  var forced={dawn:6,morning:9,day:13,dusk:17,night:21}[q];
+  if(forced!==undefined) h=forced;
   var band, label;
   if(h>=5 && h<8){ band='dawn'; label='朝の光'; }
   else if(h>=8 && h<11){ band='morning'; label='午前の光'; }
