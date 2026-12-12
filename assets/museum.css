@@ -29,18 +29,18 @@ body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;mi
 /* 昼の館内（朝・午前・昼）— 白大理石 */
 html[data-time="dawn"],html[data-time="morning"],html[data-time="day"]{
   --ink:#211c14;--ink-2:#4a4234;--muted:#7d7260;--line:#ddd2bd;
-  --surface:#fffdf6;--surface-2:#faf5ea;--gold:#96742f;--gold-2:#7d5f24;
+  --surface:#f2eee3;--surface-2:#e9e3d3;--gold:#96742f;--gold-2:#7d5f24;
   --line-brass:rgba(150,116,47,.42);--dark:#211c14;--cream:#211c14;
 }
-html[data-time="dawn"]{--bg:#f3ecdd;--bg-2:#efe6d3}
-html[data-time="morning"]{--bg:#f6f2e9;--bg-2:#f1ebdd}
-html[data-time="day"]{--bg:#f8f6f0;--bg-2:#f3efe4}
+html[data-time="dawn"]{--bg:#e6dfd0;--bg-2:#ded4c1}
+html[data-time="morning"]{--bg:#e9e5da;--bg-2:#e0dacb}
+html[data-time="day"]{--bg:#ebe8df;--bg-2:#e2ded2}
 html[data-time="dawn"] body,html[data-time="morning"] body,html[data-time="day"] body{
   background-image:
-    linear-gradient(112deg, transparent 44%, rgba(168,156,134,.10) 45.2%, transparent 47%),
-    linear-gradient(64deg, transparent 66%, rgba(168,156,134,.08) 67.2%, transparent 69.5%),
-    linear-gradient(158deg, transparent 78%, rgba(190,176,150,.09) 79.4%, transparent 81.5%),
-    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255,255,255,.55), transparent 60%);
+    linear-gradient(112deg, transparent 44%, rgba(130,122,108,.14) 45.2%, transparent 47%),
+    linear-gradient(64deg, transparent 66%, rgba(130,122,108,.11) 67.2%, transparent 69.5%),
+    linear-gradient(158deg, transparent 78%, rgba(150,140,122,.12) 79.4%, transparent 81.5%),
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255,255,255,.35), transparent 60%);
   background-attachment:fixed;
 }
 html[data-time="dawn"] body::before{background:radial-gradient(ellipse 90% 55% at 12% -5%, rgba(255,214,160,.20), transparent 65%)}
@@ -48,7 +48,7 @@ html[data-time="morning"] body::before{background:radial-gradient(ellipse 100% 5
 html[data-time="day"] body::before{background:radial-gradient(ellipse 110% 60% at 50% -10%, rgba(255,250,235,.14), transparent 65%)}
 html[data-time="dawn"] .header,html[data-time="morning"] .header,html[data-time="day"] .header{background:rgba(248,245,238,.88)}
 html[data-time="dawn"] .nav .cta,html[data-time="morning"] .nav .cta,html[data-time="day"] .nav .cta{color:var(--ink)}
-html[data-time="dawn"] .entrance,html[data-time="morning"] .entrance,html[data-time="day"] .entrance{background:radial-gradient(ellipse 90% 55% at 50% 0%, #fffdf6 0%, transparent 62%)}
+html[data-time="dawn"] .entrance,html[data-time="morning"] .entrance,html[data-time="day"] .entrance{background:radial-gradient(ellipse 90% 55% at 50% 0%, #f4f0e6 0%, transparent 62%)}
 html[data-time="dawn"] .page-hero,html[data-time="morning"] .page-hero,html[data-time="day"] .page-hero{background:transparent}
 html[data-time="dawn"] .page-hero .eyebrow,html[data-time="morning"] .page-hero .eyebrow,html[data-time="day"] .page-hero .eyebrow{color:var(--gold)}
 html[data-time="dawn"] .today .frame,html[data-time="morning"] .today .frame,html[data-time="day"] .today .frame,
@@ -58,13 +58,15 @@ html[data-time="dawn"] .chapter .thumb,html[data-time="morning"] .chapter .thumb
 html[data-time="dawn"] .gallery figure,html[data-time="morning"] .gallery figure,html[data-time="day"] .gallery figure,
 html[data-time="dawn"] .card,html[data-time="morning"] .card,html[data-time="day"] .card,
 html[data-time="dawn"] .photo img,html[data-time="morning"] .photo img,html[data-time="day"] .photo img{
-  background-color:#fffdf7;box-shadow:0 24px 55px rgba(90,74,45,.18)}
+  background-color:#f4f0e6;box-shadow:0 24px 55px rgba(90,74,45,.18)}
 html[data-time="dawn"] .work .frame.matte img,html[data-time="morning"] .work .frame.matte img,html[data-time="day"] .work .frame.matte img,
 html[data-time="dawn"] .chapter .thumb.matte img,html[data-time="morning"] .chapter .thumb.matte img,html[data-time="day"] .chapter .thumb.matte img{background:#f7f2e7}
 html[data-time="dawn"] .btn-ghost,html[data-time="morning"] .btn-ghost,html[data-time="day"] .btn-ghost{border-color:rgba(33,28,20,.35);background:transparent}
 html[data-time="dawn"] .philosophy .label,html[data-time="morning"] .philosophy .label,html[data-time="day"] .philosophy .label{color:var(--gold)}
 html[data-time="dawn"] .bi div,html[data-time="morning"] .bi div,html[data-time="day"] .bi div{border-color:var(--line);background:rgba(255,255,255,.45)}
 html[data-time="dawn"] .bi b,html[data-time="morning"] .bi b,html[data-time="day"] .bi b{color:var(--gold)}
+html[data-time="dawn"] .philosophy p,html[data-time="morning"] .philosophy p,html[data-time="day"] .philosophy p{color:var(--ink-2)}
+html[data-time="dawn"] .bi span,html[data-time="morning"] .bi span,html[data-time="day"] .bi span{color:var(--ink-2)}
 html[data-time="dawn"] .card .cat,html[data-time="morning"] .card .cat,html[data-time="day"] .card .cat{color:#e8d5a8}
 
 /* 夕の館内 — 琥珀色の移ろい */
