@@ -409,3 +409,15 @@ body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;opa
 html[data-time="night"] body::after{opacity:1;background:
   radial-gradient(circle 46vmax at var(--spot-x,50%) var(--spot-y,38%), rgba(255,232,196,.15), rgba(255,232,196,.05) 42%, transparent 68%),
   radial-gradient(ellipse 120% 90% at 50% 45%, transparent 52%, rgba(0,0,0,.42) 100%)}
+
+/* 光の演出は壁だけに — 作品と文字の上には被せない */
+body::before{z-index:0}
+body::after{z-index:0}
+body>*:not(.header):not(.consult-fixed):not(.dialog){position:relative;z-index:1}
+html[data-time="dusk"] body::before{background:
+  linear-gradient(102deg, rgba(255,196,96,.42) 0%, rgba(255,176,76,.20) 30%, transparent 56%),
+  linear-gradient(102deg, transparent 38%, rgba(255,186,92,.18) 46%, transparent 60%),
+  radial-gradient(ellipse 85% 60% at -5% 18%, rgba(255,170,90,.24), transparent 65%)}
+html[data-time="night"] body::after{background:
+  radial-gradient(circle 46vmax at var(--spot-x,50%) var(--spot-y,38%), rgba(255,232,196,.22), rgba(255,232,196,.08) 42%, transparent 68%),
+  radial-gradient(ellipse 120% 90% at 50% 45%, transparent 52%, rgba(0,0,0,.5) 100%)}
