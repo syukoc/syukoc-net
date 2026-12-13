@@ -466,3 +466,8 @@ html[data-season="winter"] .open-guide{color:#7d8aa0}
 .sound-toggle{display:flex;justify-content:center;margin-top:10px}
 .sound-toggle button{font-family:inherit;font-size:12.5px;letter-spacing:.14em;padding:8px 16px;min-height:40px;border-radius:999px;border:1px solid var(--line-brass);background:transparent;color:var(--ink-2);cursor:pointer}
 .sound-toggle button[aria-pressed="true"]{background:var(--gold);color:#171106;border-color:var(--gold)}
+
+/* 冒頭は暗い館内の入口 — 全時間帯で見出しはクリーム色（昼の濃色文字で読めなくなる問題の修正） */
+.page-hero .eyebrow{color:#e0bc7a}
+.page-hero h1,.page-hero .page-hero-inner{color:#f3ead9}
+html[data-time="dawn"] .page-hero .eyebrow,html[data-time="morning"] .page-hero .eyebrow,html[data-time="day"] .page-hero .eyebrow{color:#e0bc7a}
