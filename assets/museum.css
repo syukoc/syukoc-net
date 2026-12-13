@@ -68,6 +68,8 @@ html[data-time="dawn"] .bi b,html[data-time="morning"] .bi b,html[data-time="day
 html[data-time="dawn"] .philosophy p,html[data-time="morning"] .philosophy p,html[data-time="day"] .philosophy p{color:var(--ink-2)}
 html[data-time="dawn"] .bi span,html[data-time="morning"] .bi span,html[data-time="day"] .bi span{color:var(--ink-2)}
 html[data-time="dawn"] .card .cat,html[data-time="morning"] .card .cat,html[data-time="day"] .card .cat{color:#e8d5a8}
+html[data-time="dawn"] .min-box,html[data-time="morning"] .min-box,html[data-time="day"] .min-box{background:var(--surface);color:var(--ink);box-shadow:0 18px 40px rgba(60,50,30,.14)}
+html[data-time="dawn"] .min-box p,html[data-time="morning"] .min-box p,html[data-time="day"] .min-box p{color:var(--ink-2)}
 
 /* 夕の館内 — 琥珀色の移ろい */
 html[data-time="dusk"]{--bg:#241a10;--bg-2:#2b2013;--surface:#2e2317;--surface-2:#362a1b;--ink:#f2e7d0;--ink-2:#d8c8ab;--muted:#ab9a7c;--line:#453723;--gold:#e2a862;--gold-2:#f0bc7e}
