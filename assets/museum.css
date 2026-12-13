@@ -504,3 +504,5 @@ h1,h2,h3,.plate .t{text-wrap:balance;line-break:strict}
 .nb{white-space:nowrap}
 .ig-jump{position:fixed;left:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:.45rem;padding:.62rem 1rem;border-radius:999px;border:1px solid rgba(201,168,76,.55);background:rgba(18,14,10,.82);color:#f3ead9;text-decoration:none;font-size:.78rem;letter-spacing:.08em;backdrop-filter:blur(6px)}
 .ig-jump:hover{border-color:#c9a84c}
+.ig-icon{display:inline-flex;color:inherit;opacity:.85;padding:10px}
+.ig-icon:hover{opacity:1}
