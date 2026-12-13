@@ -472,3 +472,12 @@ html[data-season="winter"] .open-guide{color:#7d8aa0}
 .page-hero .eyebrow{color:#e0bc7a}
 .page-hero h1,.page-hero .page-hero-inner{color:#f3ead9}
 html[data-time="dawn"] .page-hero .eyebrow,html[data-time="morning"] .page-hero .eyebrow,html[data-time="day"] .page-hero .eyebrow{color:#e0bc7a}
+
+/* ポートフォリオのロゴを公式サイトでも使う（2026-12-13） */
+.logo{display:inline-flex;flex-direction:column;gap:2px}
+.logo-img{height:34px;width:auto;display:block}
+.f-logo .logo-img{height:44px;margin:0 auto}
+.logo-light{display:none}
+html[data-time="dusk"] .logo-dark,html[data-time="night"] .logo-dark{display:none}
+html[data-time="dusk"] .logo-light,html[data-time="night"] .logo-light{display:block}
+@media(max-width:760px){.logo-img{height:28px}.f-logo .logo-img{height:38px}}
