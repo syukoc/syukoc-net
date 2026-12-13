@@ -51,3 +51,59 @@
     works.forEach(function(w){ w.classList.add('lit'); });
   }
 })();
+
+(function(){
+  // 季節の壁色
+  var m=new Date().getMonth()+1;
+  var season=(m>=3&&m<=5)?'spring':(m>=6&&m<=8)?'summer':(m>=9&&m<=11)?'autumn':'winter';
+  document.documentElement.setAttribute('data-season', season);
+  // 開館案内と光の切替
+  var guides={dawn:'朝の光で開館しています',morning:'午前の光で開館しています',day:'昼の光で開館しています',dusk:'夕方の光が壁に差し込んでいます',night:'夜の展示、スポットライトでご覧ください'};
+  var labels={dawn:'朝の光',morning:'午前の光',day:'昼の光',dusk:'夕の光',night:'夜の展示'};
+  function applyGuide(band){
+    var g=document.getElementById('openGuide');
+    if(g) g.textContent=guides[band]||'ただいま開館しています';
+    var note=document.querySelector('.time-note');
+    if(note) note.textContent='ただいま、'+(labels[band]||'')+'で展示しています';
+    document.querySelectorAll('.light-switch button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-band')===band?'true':'false');
+    });
+  }
+  var footer=document.querySelector('footer');
+  if(footer){
+    var sw=document.createElement('div');
+    sw.className='light-switch';
+    sw.setAttribute('aria-label','館内の光を選ぶ');
+    [['day','昼の光'],['dusk','夕の光'],['night','夜の展示']].forEach(function(pair){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent=pair[1]; b.setAttribute('data-band',pair[0]);
+      b.addEventListener('click',function(){
+        document.documentElement.setAttribute('data-time',pair[0]);
+        applyGuide(pair[0]);
+      });
+      sw.appendChild(b);
+    });
+    footer.appendChild(sw);
+  }
+  applyGuide(document.documentElement.getAttribute('data-time'));
+  // 本日の一作 — 日替わり
+  var today=document.querySelector('.today');
+  if(today){
+    var works=[
+      ['assets/img/quiet-table.webp','The Quiet Table','静かな食卓 — 1X 掲載作品','暗い光の中、木のテーブルにパンと器を置いた静かな食卓'],
+      ['assets/img/braided.webp','Braided Crust in Shadow','影に編まれた crust','編み目の焼き色が際立つパンを、光と影の中で近くから捉えた静物'],
+      ['assets/img/canele-bright.webp','Floating Canelé','浮かぶカヌレ','宙に浮かぶカヌレの断面'],
+      ['assets/img/strawberries-dream.webp','苺の静物','Strawberries in Soft Light','柔らかな光の中の苺'],
+      ['assets/img/warabi.webp','弾けるわらび餅','Warabi Mochi in Motion','水しぶきとともに跳ねるわらび餅'],
+      ['assets/img/souffle.webp','スフレチーズケーキ','Soufflé Cheesecake','スフレチーズケーキ'],
+      ['assets/img/basque.webp','バスクチーズケーキ','Basque Cheesecake','窓辺の光で撮ったバスクチーズケーキ']
+    ];
+    var now=new Date();
+    var dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+    var w=works[dayNum%works.length];
+    var img=today.querySelector('img');
+    if(img){ img.src=w[0]; img.alt=w[3]; }
+    var t=today.querySelector('.plate .t'); if(t) t.textContent=w[1];
+    var sub=today.querySelector('.plate .s'); if(sub) sub.textContent=w[2];
+  }
+})();

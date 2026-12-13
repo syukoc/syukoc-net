@@ -423,3 +423,36 @@ html[data-time="dusk"] body::before{background:
 html[data-time="night"] body::after{background:
   radial-gradient(circle 46vmax at var(--spot-x,50%) var(--spot-y,38%), rgba(255,232,196,.22), rgba(255,232,196,.08) 42%, transparent 68%),
   radial-gradient(ellipse 120% 90% at 50% 45%, transparent 52%, rgba(0,0,0,.5) 100%)}
+
+/* 第1弾・第2弾リニューアル（2026-12-13 AIチーム統合案）— 光は壁だけ、作品の色は変えない */
+.open-guide{font-size:13px;letter-spacing:.22em;color:var(--gold);margin:18px 0 0}
+.room-link{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.room-consult{color:var(--brand-red);border-bottom-color:var(--brand-red)}
+.reception{padding:72px 0 8px}
+.reception-plate{max-width:760px;margin:0 auto;text-align:center;border:1px solid var(--line-brass);border-radius:10px;padding:44px 28px;background:var(--surface);box-shadow:0 24px 55px rgba(60,50,30,.16)}
+.reception-plate h2{font-family:"Zen Old Mincho",serif;font-size:clamp(22px,3.6vw,30px);font-weight:700;letter-spacing:.1em;margin:12px 0 16px}
+.reception-price{font-size:16px;font-weight:500;letter-spacing:.04em;margin:0 0 10px}
+.reception-note{color:var(--muted);font-size:14px;margin:0 0 26px}
+.reception-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* 部屋の入口アーチ */
+.room-head{position:relative;padding-top:56px}
+.room-head::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(420px,78vw);height:44px;border:1px solid var(--line-brass);border-bottom:none;border-radius:210px 210px 0 0;opacity:.75}
+/* 入口の大理石エントランス強化（昼）／黒の入口（夜） */
+html[data-time="dawn"] .entrance,html[data-time="morning"] .entrance,html[data-time="day"] .entrance{background:
+  linear-gradient(112deg, transparent 40%, rgba(130,122,108,.16) 41.4%, transparent 44%),
+  linear-gradient(64deg, transparent 62%, rgba(130,122,108,.13) 63.4%, transparent 66.5%),
+  radial-gradient(ellipse 90% 55% at 50% 0%, #f4f0e6 0%, transparent 62%)}
+html[data-time="night"] .entrance{background:radial-gradient(ellipse 70% 45% at 50% 18%, #1c1712 0%, var(--bg) 66%)}
+/* 季節の壁色 — 壁と額縁の周りだけ */
+html[data-season="spring"] .room-head::before{border-color:rgba(214,150,160,.55)}
+html[data-season="summer"] .room-head::before{border-color:rgba(130,170,190,.55)}
+html[data-season="autumn"] .room-head::before{border-color:rgba(205,140,80,.6)}
+html[data-season="winter"] .room-head::before{border-color:rgba(170,180,195,.55)}
+html[data-season="spring"] .open-guide{color:#b06a78}
+html[data-season="summer"] .open-guide{color:#5f87a0}
+html[data-season="autumn"] .open-guide{color:#b5763a}
+html[data-season="winter"] .open-guide{color:#7d8aa0}
+/* 光の切替（フッター） */
+.light-switch{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.light-switch button{font-family:inherit;font-size:12.5px;letter-spacing:.14em;padding:8px 16px;min-height:40px;border-radius:999px;border:1px solid var(--line-brass);background:transparent;color:var(--ink-2);cursor:pointer}
+.light-switch button[aria-pressed="true"]{background:var(--gold);color:#171106;border-color:var(--gold)}
