@@ -199,3 +199,6 @@
     else{ startSound(); btn.setAttribute('aria-pressed','true'); btn.textContent='館内の音を止める'; }
   });
 })();
+
+/* Instagram jump button */
+(function(){if(document.querySelector('.ig-jump'))return;var a=document.createElement('a');a.className='ig-jump';a.href='https://www.instagram.com/syukoc';a.target='_blank';a.rel='noopener';a.textContent='Instagram @syukoc';document.body.appendChild(a);})();
