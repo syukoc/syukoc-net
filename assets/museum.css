@@ -497,3 +497,8 @@ html[data-time="dusk"] .logo-row.logo-light,html[data-time="night"] .logo-row.lo
 @media(max-width:760px){.logo-icon{height:30px}.logo-word{height:26px;max-width:190px}.f-logo .logo-icon{height:38px}.f-logo .logo-word{height:32px}}
 .logo-row.logo-light{display:none}
 html[data-time="dusk"] .logo-row.logo-light,html[data-time="night"] .logo-row.logo-light{display:inline-flex}
+
+/* 改行の整え（2026-12-13） */
+body p,body li,body td,body summary{text-wrap:pretty;line-break:strict;overflow-wrap:break-word}
+h1,h2,h3,.plate .t{text-wrap:balance;line-break:strict}
+.nb{white-space:nowrap}
