@@ -456,3 +456,13 @@ html[data-season="winter"] .open-guide{color:#7d8aa0}
 .light-switch{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .light-switch button{font-family:inherit;font-size:12.5px;letter-spacing:.14em;padding:8px 16px;min-height:40px;border-radius:999px;border:1px solid var(--line-brass);background:transparent;color:var(--ink-2);cursor:pointer}
 .light-switch button[aria-pressed="true"]{background:var(--gold);color:#171106;border-color:var(--gold)}
+
+/* 第3弾リニューアル（2026-12-13） */
+.award-plate{border:1px solid var(--line-brass);border-radius:10px;padding:28px 24px;background:var(--surface);box-shadow:0 18px 40px rgba(60,50,30,.14)}
+.award-plate-award{font-size:12px;letter-spacing:.14em;color:var(--gold);line-height:1.9;margin-bottom:14px}
+.award-plate h3{font-family:"Cormorant Garamond","Zen Old Mincho",serif;font-size:21px;font-weight:600;line-height:1.45;margin:0 0 12px}
+.award-plate p{color:var(--ink-2);font-size:14.5px;margin:0 0 18px}
+.wall-glow{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .6s ease}
+.sound-toggle{display:flex;justify-content:center;margin-top:10px}
+.sound-toggle button{font-family:inherit;font-size:12.5px;letter-spacing:.14em;padding:8px 16px;min-height:40px;border-radius:999px;border:1px solid var(--line-brass);background:transparent;color:var(--ink-2);cursor:pointer}
+.sound-toggle button[aria-pressed="true"]{background:var(--gold);color:#171106;border-color:var(--gold)}

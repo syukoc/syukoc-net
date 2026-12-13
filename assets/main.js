@@ -134,3 +134,68 @@
     var sub=today.querySelector('.plate .s'); if(sub) sub.textContent=w[2];
   }
 })();
+
+(function(){
+  // スクロールで壁の明暗が移ろう（壁だけ。作品には被せない）
+  var glow=document.createElement('div');
+  glow.className='wall-glow';
+  glow.setAttribute('aria-hidden','true');
+  document.body.appendChild(glow);
+  var ticking=false;
+  function paint(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    var x=15+p*70, y=8+p*55, a=0.05+Math.sin(p*Math.PI)*0.10;
+    glow.style.background='radial-gradient(ellipse 75% 55% at '+x+'% '+y+'%, rgba(255,226,180,'+a.toFixed(3)+'), transparent 68%)';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(paint); }
+  },{passive:true});
+  paint();
+  // 館内の音 — 任意のトグル。自動再生はしない
+  var footer=document.querySelector('footer');
+  if(!footer) return;
+  var wrap=document.createElement('div');
+  wrap.className='sound-toggle';
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.textContent='館内の音を聞く';
+  btn.setAttribute('aria-pressed','false');
+  wrap.appendChild(btn);
+  footer.appendChild(wrap);
+  var ctx=null, master=null, tickTimer=null;
+  function startSound(){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain(); master.gain.value=0.0; master.connect(ctx.destination);
+    // 静かな館内の空気（低く柔らかいノイズ）
+    var len=ctx.sampleRate*2, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0), last=0;
+    for(var i=0;i<len;i++){ var white=Math.random()*2-1; last=(last+0.02*white)/1.02; d[i]=last*3.2; }
+    var src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+    var filt=ctx.createBiquadFilter(); filt.type='lowpass'; filt.frequency.value=420;
+    var g=ctx.createGain(); g.gain.value=0.5;
+    src.connect(filt); filt.connect(g); g.connect(master); src.start();
+    // 遠くの時計のような、ごく小さな音
+    function tick(){
+      if(!ctx) return;
+      var o=ctx.createOscillator(), og=ctx.createGain();
+      o.type='sine'; o.frequency.value=1560;
+      og.gain.setValueAtTime(0.0,ctx.currentTime);
+      og.gain.linearRampToValueAtTime(0.035,ctx.currentTime+0.01);
+      og.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.35);
+      o.connect(og); og.connect(master); o.start(); o.stop(ctx.currentTime+0.4);
+      tickTimer=setTimeout(tick, 4200+Math.random()*3600);
+    }
+    tickTimer=setTimeout(tick,1600);
+    master.gain.linearRampToValueAtTime(0.16,ctx.currentTime+1.6);
+  }
+  function stopSound(){
+    if(tickTimer) clearTimeout(tickTimer);
+    if(ctx){ var c=ctx; ctx=null; master.gain.linearRampToValueAtTime(0.0,c.currentTime+0.6); setTimeout(function(){ c.close(); },700); }
+  }
+  btn.addEventListener('click',function(){
+    var on=btn.getAttribute('aria-pressed')==='true';
+    if(on){ stopSound(); btn.setAttribute('aria-pressed','false'); btn.textContent='館内の音を聞く'; }
+    else{ startSound(); btn.setAttribute('aria-pressed','true'); btn.textContent='館内の音を止める'; }
+  });
+})();
