@@ -481,3 +481,6 @@ html[data-time="dawn"] .page-hero .eyebrow,html[data-time="morning"] .page-hero 
 html[data-time="dusk"] .logo-dark,html[data-time="night"] .logo-dark{display:none}
 html[data-time="dusk"] .logo-light,html[data-time="night"] .logo-light{display:block}
 @media(max-width:760px){.logo-img{height:28px}.f-logo .logo-img{height:38px}}
+.logo{align-items:flex-start}
+.logo-img{width:auto;max-width:220px;object-fit:contain;align-self:flex-start}
+.f-logo .logo-img{margin:0 auto;align-self:center}
