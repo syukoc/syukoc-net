@@ -484,3 +484,14 @@ html[data-time="dusk"] .logo-light,html[data-time="night"] .logo-light{display:b
 .logo{align-items:flex-start}
 .logo-img{width:auto;max-width:220px;object-fit:contain;align-self:flex-start}
 .f-logo .logo-img{margin:0 auto;align-self:center}
+
+/* ロゴの文字だけ大きく（2026-12-13） */
+.logo-row{display:inline-flex;align-items:center;gap:8px}
+.logo-icon{height:34px;width:auto;object-fit:contain}
+.logo-word{height:30px;width:auto;max-width:230px;object-fit:contain}
+.f-logo .logo-row{justify-content:center}
+.f-logo .logo-icon{height:44px}
+.f-logo .logo-word{height:38px;max-width:300px}
+html[data-time="dusk"] .logo-row.logo-dark,html[data-time="night"] .logo-row.logo-dark{display:none}
+html[data-time="dusk"] .logo-row.logo-light,html[data-time="night"] .logo-row.logo-light{display:inline-flex}
+@media(max-width:760px){.logo-icon{height:30px}.logo-word{height:26px;max-width:190px}.f-logo .logo-icon{height:38px}.f-logo .logo-word{height:32px}}
