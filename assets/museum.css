@@ -654,3 +654,66 @@ html[data-time="dawn"] .card,html[data-time="morning"] .card,html[data-time="day
 .reception-plate{padding:46px 34px}
 .award-plate{padding:30px 28px}
 .annex-tag{text-shadow:var(--plate-engrave)}
+
+/* ============ Phase 2 素材レシピ適用（2026-12-20 ChatGPT）— 石は同じ、光だけ変わる。札は素材を使い分ける ============ */
+:root{--vein:52,46,38;--arch-rim:rgba(255,240,210,.16)}
+html[data-time="dawn"],html[data-time="morning"],html[data-time="day"]{--vein:118,108,92;--arch-rim:rgba(255,255,255,.5)}
+html[data-time="dusk"]{--bg:#26211c;--bg-2:#2d2721;--vein:88,78,66;--arch-rim:rgba(255,205,140,.35)}
+html[data-time="night"]{--bg:#141311;--bg-2:#191713;--vein:70,66,58;--arch-rim:rgba(255,232,196,.14)}
+/* 石構造は全時間帯で共通（脈の位置は同じ、濃さと光だけが変わる）。脈は細く少なく、目地は不規則に二筋だけ */
+body{background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.02' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23m)' opacity='0.055'/%3E%3C/svg%3E"),
+  linear-gradient(90deg, transparent calc(23% - 1px), rgba(var(--vein),.16) 23%, rgba(255,255,255,.10) calc(23% + 1px), transparent calc(23% + 2px)),
+  linear-gradient(90deg, transparent calc(71% - 1px), rgba(var(--vein),.13) 71%, rgba(255,255,255,.08) calc(71% + 1px), transparent calc(71% + 2px)),
+  linear-gradient(112deg, transparent 43.6%, rgba(var(--vein),.20) 44.6%, rgba(var(--vein),.06) 45.6%, transparent 47.2%),
+  linear-gradient(97deg, transparent 61%, rgba(var(--vein),.12) 62.2%, transparent 64%),
+  linear-gradient(64deg, transparent 65.4%, rgba(var(--vein),.16) 66.6%, rgba(var(--vein),.05) 67.8%, transparent 69.6%),
+  linear-gradient(158deg, transparent 77.4%, rgba(var(--vein),.14) 78.6%, transparent 80.8%),
+  linear-gradient(24deg, transparent 18%, rgba(var(--vein),.09) 19.4%, transparent 21.6%),
+  radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255,252,240,.16), transparent 62%);
+  background-attachment:fixed}
+/* 夕は壁を塗らず、石の上に琥珀の光帯だけを重ねる */
+html[data-time="dusk"] body::before{background:
+  linear-gradient(102deg, rgba(233,195,140,.20) 0%, rgba(217,167,107,.12) 28%, rgba(217,167,107,.04) 46%, transparent 64%),
+  linear-gradient(102deg, transparent 36%, rgba(233,195,140,.10) 47%, transparent 62%),
+  radial-gradient(ellipse 88% 62% at -6% 16%, rgba(255,186,120,.14), transparent 72%)}
+/* 夜のスポットは楕円・4層減衰、輪郭を作らない */
+html[data-time="night"] body::after{background:
+  radial-gradient(ellipse 54vmax 40vmax at var(--spot-x,50%) var(--spot-y,38%), rgba(255,239,208,.30), rgba(255,239,208,.17) 34%, rgba(255,236,200,.06) 58%, transparent 88%),
+  radial-gradient(ellipse 125% 95% at 50% 45%, transparent 50%, rgba(0,0,0,.46) 100%)}
+/* アーチ内影に光源側の縁の明るさを足す（光は左から） */
+.room-head::before{box-shadow:inset 0 16px 20px -14px var(--arch-shadow),inset 16px 0 20px -16px var(--arch-shadow),inset -16px 0 20px -16px var(--arch-shadow),inset 2px 0 3px var(--arch-rim)}
+/* 額縁の接地影は3層、光源の反対側へ偏らせる。夕は長く */
+.today .frame,.work .frame,.artist-room .frame,.chapter .thumb,.gallery figure,.card{
+  box-shadow:0 2px 3px rgba(0,0,0,.18),3px 8px 14px var(--frame-shadow),0 16px 34px var(--frame-shadow),inset 0 1px 0 rgba(255,242,214,.14),inset 0 -1px 0 rgba(0,0,0,.5)}
+html[data-time="dusk"] .today .frame,html[data-time="dusk"] .work .frame,html[data-time="dusk"] .artist-room .frame,html[data-time="dusk"] .chapter .thumb,html[data-time="dusk"] .gallery figure,html[data-time="dusk"] .card{
+  box-shadow:0 2px 3px rgba(0,0,0,.20),7px 13px 22px var(--frame-shadow),2px 22px 44px var(--frame-shadow),inset 1px 0 0 rgba(255,214,150,.22),inset 0 -1px 0 rgba(0,0,0,.5)}
+/* 札の素材を使い分ける — 作品=シャンパンブロンズ金属／受付=石材／受賞=上質紙 */
+.plate{color:#454139;background-image:
+  radial-gradient(circle 2.2px at 11px 11px, rgba(90,78,58,.55) 98%, transparent 100%),
+  radial-gradient(circle 2.2px at calc(100% - 11px) 11px, rgba(90,78,58,.55) 98%, transparent 100%),
+  radial-gradient(circle 2.2px at 11px calc(100% - 11px), rgba(90,78,58,.55) 98%, transparent 100%),
+  radial-gradient(circle 2.2px at calc(100% - 11px) calc(100% - 11px), rgba(90,78,58,.55) 98%, transparent 100%),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+  linear-gradient(158deg, #c8bda7 0%, #b2a58d 55%, #9a8c72 100%);
+  border-color:rgba(110,96,72,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(70,58,40,.28),0 1px 2px rgba(0,0,0,.15),1px 3px 5px rgba(0,0,0,.13)}
+.plate .s,.plate .c{color:#5a5346}
+.plate .t,.plate .s,.plate .c{text-shadow:0 1px 0 rgba(255,255,255,.22),0 -1px 0 rgba(0,0,0,.08)}
+html[data-time="night"] .plate{box-shadow:inset 0 1px 0 rgba(255,225,185,.30),inset 0 -1px 0 rgba(70,58,40,.35),0 1px 2px rgba(0,0,0,.3),1px 3px 6px rgba(0,0,0,.35)}
+.reception-plate{background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+  linear-gradient(158deg, var(--plate-1) 0%, var(--plate-2) 60%, var(--plate-1) 135%);
+  border-radius:4px;
+  box-shadow:inset 0 1px 0 var(--plate-hi),inset 0 -2px 0 var(--plate-lo),inset 1px 0 0 var(--plate-hi),0 14px 34px var(--frame-shadow),0 3px 8px var(--frame-shadow)}
+.award-plate{color:#3d382e;background-image:linear-gradient(165deg, #ece5d6 0%, #e6e0d2 60%, #ddd4c0 100%);
+  border-color:rgba(150,134,102,.45);border-radius:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 5px rgba(0,0,0,.12),0 10px 24px var(--frame-shadow)}
+.award-plate h3{color:#3d382e;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.award-plate p{color:#5c5546}
+.award-plate-award{color:#8a6d2f}
+/* 時間帯の移ろいはゆっくり。写真は完全保護 */
+body{transition:background 5s cubic-bezier(.4,0,.2,1)}
+body::before,body::after{transition:background 5s cubic-bezier(.4,0,.2,1),opacity 5s cubic-bezier(.4,0,.2,1)}
+.today img,.work img,.card img,.gallery img,.chapter .thumb img{filter:none;opacity:1;mix-blend-mode:normal}
