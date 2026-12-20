@@ -141,18 +141,30 @@
   glow.className='wall-glow';
   glow.setAttribute('aria-hidden','true');
   document.body.appendChild(glow);
-  var ticking=false;
-  function paint(){
+  // 光はゆっくり壁を渡る（スクロール位置へ滑らかに追従。壁だけ、作品には被せない）
+  var target=0, current=0, raf=null;
+  var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function measure(){
     var max=document.documentElement.scrollHeight-window.innerHeight;
-    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
-    var x=15+p*70, y=8+p*55, a=0.05+Math.sin(p*Math.PI)*0.10;
-    glow.style.background='radial-gradient(ellipse 75% 55% at '+x+'% '+y+'%, rgba(255,226,180,'+a.toFixed(3)+'), transparent 68%)';
-    ticking=false;
+    target=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
   }
-  window.addEventListener('scroll',function(){
-    if(!ticking){ ticking=true; requestAnimationFrame(paint); }
-  },{passive:true});
-  paint();
+  function paint(){
+    var p=current;
+    var x=10+p*80, y=6+p*60, a=0.06+Math.sin(p*Math.PI)*0.12;
+    var x2=88-p*72, a2=0.03+Math.sin(p*Math.PI)*0.05;
+    glow.style.background=
+      'radial-gradient(ellipse 75% 55% at '+x+'% '+y+'%, rgba(255,226,180,'+a.toFixed(3)+'), transparent 68%),'+
+      'radial-gradient(ellipse 60% 45% at '+x2+'% '+(y+18)+'%, rgba(255,238,210,'+a2.toFixed(3)+'), transparent 70%)';
+  }
+  function step(){
+    current+=(target-current)*0.045;
+    if(Math.abs(target-current)<0.0005){ current=target; paint(); raf=null; return; }
+    paint(); raf=requestAnimationFrame(step);
+  }
+  function kick(){ measure(); if(reduced){ current=target; paint(); return; } if(!raf) raf=requestAnimationFrame(step); }
+  window.addEventListener('scroll',kick,{passive:true});
+  window.addEventListener('resize',kick,{passive:true});
+  measure(); current=target; paint();
   // 館内の音 — 任意のトグル。自動再生はしない
   var footer=document.querySelector('footer');
   if(!footer) return;

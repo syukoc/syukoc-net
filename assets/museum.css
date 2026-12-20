@@ -506,3 +506,61 @@ h1,h2,h3,.plate .t{text-wrap:balance;line-break:strict}
 .ig-jump:hover{border-color:#c9a84c}
 .ig-icon{display:inline-flex;color:inherit;opacity:.85;padding:10px}
 .ig-icon:hover{opacity:1}
+
+/* ============ Phase 2 建築の磨き込み（2026-12-20）— 額装・余白・影・文字・動き。光と影は壁・床・アーチ・額縁だけ、作品には触れない ============ */
+:root{
+  --frame-border:rgba(200,163,101,.42);
+  --frame-border-main:rgba(120,96,58,.85);
+  --frame-shadow:rgba(0,0,0,.55);
+  --arch-shadow:rgba(0,0,0,.38);
+  --wall-edge:rgba(0,0,0,.30);
+}
+html[data-time="dawn"],html[data-time="morning"],html[data-time="day"]{
+  --frame-border:rgba(150,116,47,.45);
+  --frame-border-main:rgba(84,66,38,.75);
+  --frame-shadow:rgba(90,74,45,.24);
+  --arch-shadow:rgba(110,92,60,.30);
+  --wall-edge:rgba(120,104,76,.20);
+}
+html[data-time="dusk"]{
+  --frame-border:rgba(226,168,98,.42);
+  --frame-border-main:rgba(140,96,48,.85);
+  --frame-shadow:rgba(20,10,2,.55);
+  --arch-shadow:rgba(30,16,4,.42);
+  --wall-edge:rgba(26,14,4,.34);
+}
+/* 額装の統一 — 本日の一作（主展示）は細い濃色の額と広い余白、展示室の作品は細く淡い額 */
+.today .frame{border-color:var(--frame-border-main);padding:16px;box-shadow:0 34px 80px var(--frame-shadow),0 8px 22px var(--frame-shadow)}
+.work .frame{border-color:var(--frame-border);padding:9px;box-shadow:0 26px 58px var(--frame-shadow),0 6px 16px var(--frame-shadow)}
+.artist-room .frame,.chapter .thumb,.gallery figure,.card{border-color:var(--frame-border);box-shadow:0 22px 50px var(--frame-shadow),0 5px 14px var(--frame-shadow)}
+.photo img{border-color:var(--frame-border);box-shadow:0 24px 55px var(--frame-shadow),0 6px 16px var(--frame-shadow)}
+/* 余白を美術館の壁として — 展示室まわりだけ空気を増やす（受付・料金は現状のまま） */
+.room{padding:106px 0 10px}
+.room-head{margin-bottom:56px}
+.hang{gap:36px}
+@media(max-width:900px){ .hang{gap:44px} .room{padding:88px 0 8px} }
+.room-link{margin-top:52px}
+.today{margin-top:60px}
+/* 収蔵プレートの番号 */
+.plate .c{display:block;font-family:"Cormorant Garamond",serif;font-size:10.5px;letter-spacing:.30em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+/* 建築的な影 — アーチ内側、壁の端、壁と床の境界（いずれも壁面のみ） */
+.room-head::before{box-shadow:inset 0 16px 20px -14px var(--arch-shadow),inset 16px 0 20px -16px var(--arch-shadow),inset -16px 0 20px -16px var(--arch-shadow)}
+.entrance{box-shadow:inset 72px 0 90px -72px var(--wall-edge),inset -72px 0 90px -72px var(--wall-edge),inset 0 -84px 70px -56px var(--wall-edge)}
+.room{box-shadow:inset 56px 0 72px -60px var(--wall-edge),inset -56px 0 72px -60px var(--wall-edge),inset 0 -64px 54px -48px var(--wall-edge)}
+/* 文字の階層 — 小さな欧文キャプションを揃える */
+.room-head .no{letter-spacing:.38em}
+.room-use{display:inline-block;margin-top:6px;font-size:12.5px;letter-spacing:.10em;color:var(--muted)}
+.label{letter-spacing:.34em}
+/* 動きはゆっくり静かに — 作品そのものは動かさず、色も変えない */
+body{transition:background 1.8s cubic-bezier(.4,0,.2,1)}
+body::before,body::after{transition:background 1.8s cubic-bezier(.4,0,.2,1),opacity 1.8s cubic-bezier(.4,0,.2,1)}
+.header{transition:padding .6s cubic-bezier(.4,0,.2,1)}
+.btn{transition:background .45s cubic-bezier(.4,0,.2,1),border-color .45s cubic-bezier(.4,0,.2,1),color .45s cubic-bezier(.4,0,.2,1)}
+.wall-glow{transition:opacity 1.2s cubic-bezier(.4,0,.2,1)}
+.today img,.work img,.today.lit img,.work.lit img{filter:none;transition:none}
+.card img{transition:none}
+.card:hover img,.card:focus-visible img{transform:none}
+/* 別館の案内札 */
+.annex-tag{font-family:"Cormorant Garamond",serif;font-size:10px;letter-spacing:.30em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.btn-annex{flex-direction:column;gap:1px;line-height:1.35}
+.btn-annex .annex-tag{color:inherit;opacity:.75}
