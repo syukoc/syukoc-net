@@ -62,7 +62,15 @@
   var labels={dawn:'朝の光',morning:'午前の光',day:'昼の光',dusk:'夕の光',night:'夜の展示'};
   function applyGuide(band){
     var g=document.getElementById('openGuide');
-    if(g) g.textContent=guides[band]||'ただいま開館しています';
+    if(g){
+      var q=new URLSearchParams(location.search).get('time');
+      var shown={dawn:'06:40',morning:'09:40',day:'13:40',dusk:'17:40',night:'21:40'}[q];
+      if(!shown){
+        var now=new Date();
+        shown=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+      }
+      g.textContent=shown+'　'+(guides[band]||'ただいま開館しています');
+    }
     var note=document.querySelector('.time-note');
     if(note) note.textContent='ただいま、'+(labels[band]||'')+'で展示しています';
     document.querySelectorAll('.light-switch button').forEach(function(b){
