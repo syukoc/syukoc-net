@@ -802,3 +802,12 @@ html[data-time="dawn"] body,html[data-time="morning"] body{background-image:
 html[data-time="dawn"]{--muted:#595a55}
 html[data-time="morning"]{--muted:#565752}
 .reception-note{color:#403c36}
+
+/* 料金レイアウト（2026-12-22 ユーザー指示）— 説明を全幅で読みやすく、金額は説明の下に少し小さく */
+.price-row{display:block;padding:22px}
+.price-row h3{font-size:17.5px}
+.price-row p{font-size:14.5px;line-height:1.85;max-width:38em;margin-top:6px}
+.price{font-size:24px;line-height:1.35;margin-top:10px;font-variant-numeric:tabular-nums}
+.price small{font-size:12.5px}
+.min-box .big{font-size:26px;font-variant-numeric:tabular-nums}
+.example .calc{line-height:1.7;font-variant-numeric:tabular-nums}
