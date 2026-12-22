@@ -858,7 +858,7 @@ section[aria-label*="余韻"] .frame{background-image:linear-gradient(rgba(198,1
 .example-for{color:var(--muted);font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 /* 候補1 トップの橋の文と受賞リンク */
 .philosophy-bridge{text-align:center}
-.philosophy-bridge h3{margin-bottom:18px}
+.philosophy-bridge h3{margin-bottom:18px;font-size:22px;letter-spacing:.12em;font-weight:600}
 .philosophy-bridge p{max-width:640px;margin:0 auto}
 .bridge-link{margin-top:20px}
 .award-more{margin-top:18px}
