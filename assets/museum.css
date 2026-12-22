@@ -1084,3 +1084,7 @@ html[data-time="day"] .today .frame::before,html[data-time="day"] .work .frame::
 html[data-time="dusk"] .today .frame::before,html[data-time="dusk"] .work .frame::before,html[data-time="dusk"] .award-photo::before{filter:sepia(.35) brightness(.82) saturate(1.05)}
 html[data-time="night"] .today .frame::before,html[data-time="night"] .work .frame::before,html[data-time="night"] .award-photo::before{filter:brightness(.55) saturate(.8)}
 .award-badge{right:20px;bottom:20px;z-index:2}
+
+/* 2026-12-22 横構図の柑橘: 額の中の余白は全時間帯で黒マットに（朝・昼の生成りマット指定より優先） */
+html[data-time] .work .frame.matte{background-color:#000;background-image:none}
+html[data-time] .work .frame.matte img{background:#000}
