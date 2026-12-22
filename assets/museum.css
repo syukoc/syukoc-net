@@ -877,3 +877,9 @@ section[aria-label*="余韻"] .frame{background-image:linear-gradient(rgba(198,1
 body,body::before,body::after{transition:none}
 html.trans-ready body{transition:background 2.5s cubic-bezier(.4,0,.2,1)}
 html.trans-ready body::before,html.trans-ready body::after{transition:background 2.5s cubic-bezier(.4,0,.2,1),opacity 2.5s cubic-bezier(.4,0,.2,1)}
+
+/* 平たい言葉: 入口の提案文と料金目安 */
+.offer-line{margin:18px auto 0;max-width:560px;font-family:"Zen Old Mincho",serif;font-size:clamp(15px,2.2vw,18px);line-height:1.9;color:var(--ink-2);letter-spacing:.04em}
+.entrance-price{margin-top:20px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.entrance-price a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line-brass);padding-bottom:2px}
+@media(max-width:900px){.offer-line{margin-top:14px;font-size:15px;line-height:1.85}.entrance-price{margin-top:16px}}
