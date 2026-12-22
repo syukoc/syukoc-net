@@ -1041,3 +1041,28 @@ html[data-time="night"] body{
   html[data-time="dusk"]::before,html[data-time="dusk"]::after{filter:sepia(.38) saturate(1.15) brightness(.72) hue-rotate(-6deg) drop-shadow(-16px 0 26px rgba(0,0,0,.5))}
   html[data-time="night"]::before,html[data-time="night"]::after{filter:sepia(.25) brightness(.40) saturate(.70) contrast(1.04) drop-shadow(-16px 0 26px rgba(0,0,0,.7))}
 }
+
+/* 2026-12-22 作品札を真鍮プレート画像へ（ChatGPT生成プレート1）— 受賞札・受付札は素材が違うので対象外 */
+/* 9分割: 四隅のネジと縁は固定、中央だけ伸縮。文字は少し大きく濃く、余白を広げてネジから離す */
+.plate{position:relative;isolation:isolate;border:0;border-radius:0;background:none;background-image:none;
+  padding:18px 42px 19px;min-width:min(240px,100%);color:#170d02;
+  box-shadow:0 2px 3px rgba(0,0,0,.25),3px 8px 16px rgba(0,0,0,.24)}
+.plate::before{content:"";position:absolute;inset:0;z-index:-1;border:26px solid transparent;
+  border-image-source:url("img/plate-brass.webp");border-image-slice:34 fill;border-image-repeat:stretch}
+.plate .t{font-size:17.5px;font-weight:700;line-height:1.45;color:#170d02;
+  text-shadow:0 1px 1px rgba(255,242,210,.55),0 -1px 0 rgba(30,18,4,.35)}
+.plate .s{font-size:14px;font-weight:600;line-height:1.65;color:#241605;margin-top:3px;
+  text-shadow:0 1px 1px rgba(255,242,210,.50)}
+.plate .c{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:#2c1c07;margin-top:7px;
+  text-shadow:0 1px 1px rgba(255,242,210,.50)}
+/* 時間帯の色味はプレート背景だけに。文字には掛けない */
+html[data-time="dawn"] .plate::before{filter:sepia(.10) brightness(1.08) saturate(.82)}
+html[data-time="morning"] .plate::before{filter:sepia(.03) brightness(1.13) saturate(.80)}
+html[data-time="day"] .plate::before{filter:brightness(1.14) saturate(.80)}
+html[data-time="dusk"] .plate::before{filter:sepia(.28) brightness(.96) saturate(.88)}
+html[data-time="night"] .plate::before{filter:sepia(.20) brightness(.74) saturate(.78)}
+html[data-time="night"] .plate{color:#0d0701;box-shadow:0 2px 3px rgba(0,0,0,.4),3px 8px 16px rgba(0,0,0,.45)}
+html[data-time="night"] .plate .t{color:#0d0701}
+html[data-time="night"] .plate .s,html[data-time="night"] .plate .c{color:#170d02}
+@media(min-width:901px){.work .plate{min-height:112px}}
+@media(max-width:560px){.plate{padding:16px 36px 17px}}
