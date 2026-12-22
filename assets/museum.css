@@ -1066,3 +1066,21 @@ html[data-time="night"] .plate .t{color:#0d0701}
 html[data-time="night"] .plate .s,html[data-time="night"] .plate .c{color:#170d02}
 @media(min-width:901px){.work .plate{min-height:112px}}
 @media(max-width:560px){.plate{padding:16px 36px 17px}}
+
+/* 2026-12-22 作品の額を木の額縁画像へ（ChatGPT生成、細め16px）— 写真にはフィルターを掛けない */
+/* 9分割: 角と金のラインは固定、辺だけ伸縮。額16px＋黒マット10px */
+.today .frame,.work .frame,.award-photo,
+html[data-time] .today .frame,html[data-time] .work .frame,html[data-time] .award-photo{
+  position:relative;isolation:isolate;border:0;border-radius:0;
+  background-color:#0a0806;background-image:none;padding:26px}
+.today .frame::before,.work .frame::before,.award-photo::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  border:16px solid transparent;
+  border-image-source:url("img/frame-wood.webp");border-image-slice:74;border-image-repeat:stretch;
+  filter:brightness(.55) saturate(.8)}
+html[data-time="dawn"] .today .frame::before,html[data-time="dawn"] .work .frame::before,html[data-time="dawn"] .award-photo::before,
+html[data-time="morning"] .today .frame::before,html[data-time="morning"] .work .frame::before,html[data-time="morning"] .award-photo::before,
+html[data-time="day"] .today .frame::before,html[data-time="day"] .work .frame::before,html[data-time="day"] .award-photo::before{filter:brightness(1.02)}
+html[data-time="dusk"] .today .frame::before,html[data-time="dusk"] .work .frame::before,html[data-time="dusk"] .award-photo::before{filter:sepia(.35) brightness(.82) saturate(1.05)}
+html[data-time="night"] .today .frame::before,html[data-time="night"] .work .frame::before,html[data-time="night"] .award-photo::before{filter:brightness(.55) saturate(.8)}
+.award-badge{right:20px;bottom:20px;z-index:2}
