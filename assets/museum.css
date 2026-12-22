@@ -1176,3 +1176,15 @@ html[data-time="night"] .philosophy-bridge::before,html[data-time="night"] #cont
   /* 章ページのギャラリーも同じ考えで少し小さく */
   .gallery{max-width:1020px;margin-left:auto;margin-right:auto}
 }
+
+/* 2026-12-22 本日の一作: PCでは写真を左、案内とボタンを右に。札は写真の下（作品札として自然な位置） */
+@media(min-width:901px){
+  .today-row{display:grid;grid-template-columns:auto minmax(240px,340px);gap:56px;align-items:center;justify-content:center;margin-top:36px;text-align:left}
+  .today-row .today{width:min(450px,calc(64svh * .72));margin-top:0}
+  .today-row .today-tag{text-align:center}
+  .today-row .plate{margin-top:14px}
+  .today-side{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+  .today-side .entrance-actions{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:0;width:100%}
+  .today-side .entrance-actions .btn{text-align:center}
+  .today-side .entrance-area{margin:0;text-align:left;line-height:1.9}
+}
