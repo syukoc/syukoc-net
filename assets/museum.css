@@ -1025,11 +1025,12 @@ html[data-time="night"] body{
     content:"";position:fixed;top:0;bottom:-2px;z-index:0;pointer-events:none;
     --img-col-w:clamp(96px, calc((100vw - 1180px)*.75), 140px);
     width:var(--img-col-w);
-    background-image:url("img/column-top.webp"), url("img/column-base.webp"), url("img/column-shaft.webp"), url("img/column-shaft.webp");
+    background-image:url("img/column-top.webp"), url("img/column-base.webp"), url("img/column-shaft.webp");
     background-repeat:no-repeat;
-    /* 柱頭はヘッダーの下（78px）に置き、柱身を上端まで伸ばして隙間をなくす。柱身は柱頭・台座の下に8pxずつ重ねる */
-    background-position:0 78px, 0 100%, 0 calc(78px + var(--img-col-w)*.54375 - 8px), 0 0;
-    background-size:100% calc(var(--img-col-w)*.54375), 100% calc(var(--img-col-w)*.39375), 100% calc(100% - 78px - var(--img-col-w)*.9375 + 16px), 100% 86px;
+    /* 柱頭が一番上: スクロール時のヘッダー下端（71px）に接して置き、ヘッダーを支える形にする。その上に柱身は出さない。
+       初期表示では柱頭の最上部が少しヘッダーの裏に入る。柱身は柱頭の下から台座の上までを埋め、継ぎ目に8pxずつ重ねる。台座は下端 */
+    background-position:0 71px, 0 100%, 0 calc(71px + var(--img-col-w)*.54375 - 8px);
+    background-size:100% calc(var(--img-col-w)*.54375), 100% calc(var(--img-col-w)*.39375), 100% calc(100% - 71px - var(--img-col-w)*.9375 + 16px);
     box-shadow:none;
     filter:sepia(.25) brightness(.40) saturate(.70) contrast(1.04) drop-shadow(-16px 0 26px rgba(0,0,0,.7));
   }
