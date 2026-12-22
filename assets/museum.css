@@ -970,3 +970,72 @@ html[data-time="night"]{--col-hi:rgba(228,208,176,.30);--col-mid:rgba(158,142,11
   html::before{left:calc(min(160px,max(90px,((100vw - 1136px)/2 - 10px)*1.5))/-3);box-shadow:inset 2px 0 3px var(--col-lo),inset -2px 0 3px var(--col-lo),22px 0 34px var(--col-shade)}
   html::after{right:calc(min(160px,max(90px,((100vw - 1136px)/2 - 10px)*1.5))/-3);box-shadow:inset 2px 0 3px var(--col-lo),inset -2px 0 3px var(--col-lo),-22px 0 34px var(--col-shade)}
 }
+
+/* 2026-12-22 画像柱と大理石の壁（ChatGPT生成素材、薄め55%）— 光と質感は壁だけ、作品の上には重ねない */
+/* 壁: 大理石タイル（表示784px、継ぎ目処理済み）に時間帯の色を重ねる。夕の質感は壊さず、筋は控えめに */
+body{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255,252,240,.10), transparent 62%),
+    linear-gradient(rgba(12,10,8,.92), rgba(12,10,8,.92)),
+    url("img/wall-marble.webp");
+  background-size:280px 280px, auto, auto, 784px 784px;
+  background-repeat:repeat, no-repeat, no-repeat, repeat;
+  background-attachment:fixed;
+}
+html[data-time="dawn"] body{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 110% 60% at 18% -8%, rgba(255,224,178,.28), transparent 62%),
+    linear-gradient(rgba(216,211,198,.45), rgba(216,211,198,.45)),
+    url("img/wall-marble.webp");
+}
+html[data-time="morning"] body{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 115% 62% at 32% -8%, rgba(255,244,218,.22), transparent 62%),
+    linear-gradient(rgba(229,227,217,.38), rgba(229,227,217,.38)),
+    url("img/wall-marble.webp");
+}
+html[data-time="day"] body{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255,252,240,.16), transparent 62%),
+    linear-gradient(rgba(238,234,222,.28), rgba(238,234,222,.28)),
+    url("img/wall-marble.webp");
+}
+html[data-time="dusk"] body{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 110% 70% at 0% 0%, rgba(255,186,110,.10), transparent 62%),
+    linear-gradient(rgba(40,31,22,.87), rgba(40,31,22,.87)),
+    url("img/wall-marble.webp");
+}
+html[data-time="night"] body{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 110% 65% at 50% -8%, rgba(220,190,140,.05), transparent 60%),
+    linear-gradient(rgba(14,13,11,.93), rgba(14,13,11,.93)),
+    url("img/wall-marble.webp");
+}
+/* 柱: CSS描画から画像へ置き換え。PC（1280px以上）のみ両端に固定、約3分の1は画面外、少し細め */
+@media(min-width:1280px){
+  html::before,html::after{
+    content:"";position:fixed;top:78px;bottom:0;z-index:0;pointer-events:none;
+    --img-col-w:clamp(96px, calc((100vw - 1180px)*.75), 140px);
+    width:var(--img-col-w);
+    background-image:url("img/column-top.webp"), url("img/column-base.webp"), url("img/column-shaft.webp");
+    background-repeat:no-repeat;
+    background-position:0 0, 0 100%, 0 calc(var(--img-col-w)*.54375 - 1px);
+    background-size:100% calc(var(--img-col-w)*.54375), 100% calc(var(--img-col-w)*.39375), 100% calc(100% - var(--img-col-w)*.9375 + 2px);
+    box-shadow:none;
+    filter:sepia(.25) brightness(.40) saturate(.70) contrast(1.04) drop-shadow(-16px 0 26px rgba(0,0,0,.7));
+  }
+  html::before{left:calc(var(--img-col-w)/-3);transform:scaleX(-1)}
+  html::after{right:calc(var(--img-col-w)/-3)}
+  html[data-time="dawn"]::before,html[data-time="dawn"]::after{filter:sepia(.14) brightness(.92) saturate(.88) drop-shadow(-16px 0 22px rgba(90,74,45,.32))}
+  html[data-time="morning"]::before,html[data-time="morning"]::after{filter:sepia(.05) brightness(.97) saturate(.90) drop-shadow(-16px 0 22px rgba(80,72,58,.32))}
+  html[data-time="day"]::before,html[data-time="day"]::after{filter:brightness(.985) saturate(.92) drop-shadow(-16px 0 22px rgba(80,72,58,.35))}
+  html[data-time="dusk"]::before,html[data-time="dusk"]::after{filter:sepia(.38) saturate(1.15) brightness(.72) hue-rotate(-6deg) drop-shadow(-16px 0 26px rgba(0,0,0,.5))}
+  html[data-time="night"]::before,html[data-time="night"]::after{filter:sepia(.25) brightness(.40) saturate(.70) contrast(1.04) drop-shadow(-16px 0 26px rgba(0,0,0,.7))}
+}
