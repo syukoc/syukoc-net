@@ -929,25 +929,35 @@ html.trans-ready body::before,html.trans-ready body::after{transition:background
   .award-plate h3{min-height:2.9em}
 }
 
-/* 2026-12-22 PC表示の両端の柱 — 壁の演出。作品と文字の上には重ならない */
-:root{--col-hi:rgba(232,220,196,.34);--col-mid:rgba(196,178,148,.20);--col-lo:rgba(70,58,42,.30);--col-line:rgba(70,58,42,.20);--col-cap:rgba(214,196,164,.28)}
-html[data-time="dawn"],html[data-time="morning"],html[data-time="day"]{--col-hi:rgba(255,255,255,.55);--col-mid:rgba(214,208,192,.42);--col-lo:rgba(122,112,96,.34);--col-line:rgba(122,112,96,.22);--col-cap:rgba(232,226,210,.5)}
-html[data-time="dusk"]{--col-hi:rgba(255,214,150,.34);--col-mid:rgba(206,164,110,.22);--col-lo:rgba(46,30,14,.42);--col-line:rgba(46,30,14,.26);--col-cap:rgba(232,190,130,.30)}
-html[data-time="night"]{--col-hi:rgba(220,200,168,.16);--col-mid:rgba(150,136,112,.10);--col-lo:rgba(0,0,0,.5);--col-line:rgba(0,0,0,.35);--col-cap:rgba(200,180,148,.13)}
+/* 2026-12-22 PC表示の両端の柱 — 太く、本物に近づける。約3分の1は画面外 */
+:root{--col-hi:rgba(240,226,200,.62);--col-mid:rgba(202,182,150,.48);--col-lo:rgba(62,50,36,.55);--col-line:rgba(62,50,36,.34);--col-cap:rgba(224,204,170,.58);--col-shade:rgba(0,0,0,.30)}
+html[data-time="dawn"],html[data-time="morning"],html[data-time="day"]{--col-hi:rgba(255,255,255,.82);--col-mid:rgba(220,212,194,.66);--col-lo:rgba(110,100,84,.52);--col-line:rgba(110,100,84,.34);--col-cap:rgba(238,232,216,.72);--col-shade:rgba(80,72,58,.28)}
+html[data-time="dusk"]{--col-hi:rgba(255,220,164,.60);--col-mid:rgba(214,172,118,.48);--col-lo:rgba(40,26,12,.60);--col-line:rgba(40,26,12,.38);--col-cap:rgba(240,200,142,.55);--col-shade:rgba(30,18,6,.42)}
+html[data-time="night"]{--col-hi:rgba(228,208,176,.30);--col-mid:rgba(158,142,116,.22);--col-lo:rgba(0,0,0,.62);--col-line:rgba(0,0,0,.45);--col-cap:rgba(210,190,158,.26);--col-shade:rgba(0,0,0,.55)}
 @media(min-width:1280px){
   html::before,html::after{
-    content:"";position:fixed;top:78px;bottom:0;width:48px;z-index:0;pointer-events:none;
+    content:"";position:fixed;top:78px;bottom:0;z-index:0;pointer-events:none;
+    /* 幅は画面に応じて90〜160px。見える部分はその3分の2で、本文（最大1136px）の外に収まる */
+    width:calc(min(160px,max(90px,((100vw - 1136px)/2 - 10px)*1.5)));
     background:
-      /* 柱頭: 上の帯と受け */
-      linear-gradient(180deg,var(--col-cap) 0 10px,var(--col-lo) 10px 12px,var(--col-mid) 12px 26px,var(--col-lo) 26px 28px,transparent 28px),
-      /* 柱礎: 下の受けと台 */
-      linear-gradient(0deg,var(--col-cap) 0 14px,var(--col-lo) 14px 16px,var(--col-mid) 16px 34px,var(--col-lo) 34px 36px,transparent 36px),
-      /* 縦溝（フルーティング） */
-      repeating-linear-gradient(90deg,var(--col-line) 0 2px,transparent 2px 10px),
-      /* 円柱の丸み: 左から光、右へ沈む */
-      linear-gradient(90deg,var(--col-lo) 0%,var(--col-mid) 18%,var(--col-hi) 38%,var(--col-mid) 62%,var(--col-lo) 92%,var(--col-lo) 100%);
-    box-shadow:inset 1px 0 0 var(--col-hi),inset -1px 0 0 var(--col-lo);
+      /* 柱頭の渦巻き（イオニア式）左右 */
+      radial-gradient(circle at 50% 50%,transparent 0 5px,var(--col-lo) 6px 8px,var(--col-hi) 9px 12px,var(--col-lo) 13px 16px,var(--col-cap) 17px 21px,transparent 22px) 8% 30px/44px 44px no-repeat,
+      radial-gradient(circle at 50% 50%,transparent 0 5px,var(--col-lo) 6px 8px,var(--col-hi) 9px 12px,var(--col-lo) 13px 16px,var(--col-cap) 17px 21px,transparent 22px) 92% 30px/44px 44px no-repeat,
+      /* 柱頭: アバクス（最上段の板）と首の帯 */
+      linear-gradient(180deg,var(--col-cap) 0 12px,var(--col-lo) 12px 15px,var(--col-mid) 15px 62px,var(--col-lo) 62px 66px,var(--col-cap) 66px 74px,var(--col-lo) 74px 78px,transparent 78px),
+      /* 柱礎: 台座と受けの丸み */
+      linear-gradient(0deg,var(--col-cap) 0 22px,var(--col-lo) 22px 26px,var(--col-mid) 26px 44px,var(--col-hi) 44px 52px,var(--col-lo) 52px 58px,var(--col-cap) 58px 68px,var(--col-lo) 68px 72px,transparent 72px),
+      /* 石の継ぎ目（横） */
+      repeating-linear-gradient(180deg,transparent 0 176px,var(--col-line) 176px 178px,transparent 178px 180px),
+      /* 石の粒（ノイズ） */
+      radial-gradient(circle,var(--col-line) 0 1px,transparent 1.6px) 0 0/37px 53px,
+      radial-gradient(circle,var(--col-hi) 0 1px,transparent 1.6px) 13px 21px/43px 61px,
+      /* 縦溝（フルーティング）: 溝の影と稜の光 */
+      repeating-linear-gradient(90deg,var(--col-line) 0 2px,transparent 2px 7px,var(--col-hi) 7px 9px,transparent 9px 17px),
+      /* 円柱の丸み: 暗い縁→光の面→影→反射光→暗い縁 */
+      linear-gradient(90deg,var(--col-lo) 0%,var(--col-mid) 14%,var(--col-hi) 34%,var(--col-mid) 58%,var(--col-lo) 82%,var(--col-mid) 93%,var(--col-lo) 100%);
+    box-shadow:inset 2px 0 3px var(--col-lo),inset -2px 0 3px var(--col-lo);
   }
-  html::before{left:calc((100vw - 1180px)/2 - 66px)}
-  html::after{right:calc((100vw - 1180px)/2 - 66px);transform:scaleX(-1)}
+  html::before{left:calc(min(160px,max(90px,((100vw - 1136px)/2 - 10px)*1.5))/-3);box-shadow:inset 2px 0 3px var(--col-lo),inset -2px 0 3px var(--col-lo),22px 0 34px var(--col-shade)}
+  html::after{right:calc(min(160px,max(90px,((100vw - 1136px)/2 - 10px)*1.5))/-3);box-shadow:inset 2px 0 3px var(--col-lo),inset -2px 0 3px var(--col-lo),-22px 0 34px var(--col-shade)}
 }
