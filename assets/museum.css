@@ -1188,3 +1188,14 @@ html[data-time="night"] .philosophy-bridge::before,html[data-time="night"] #cont
   .today-side .entrance-actions .btn{text-align:center}
   .today-side .entrance-area{margin:0;text-align:left;line-height:1.9}
 }
+
+/* 2026-12-22 トップの写真が小さくなったので、真鍮札も小さめに（PCのみ、スマホはそのまま） */
+@media(min-width:901px){
+  .plate{padding:12px 30px 13px;min-width:min(200px,100%)}
+  .plate::before{border-width:20px}
+  .plate .t{font-size:15.5px}
+  .plate .s{font-size:12.5px;margin-top:2px}
+  .plate .c{font-size:10.5px;margin-top:5px}
+  .work .plate{width:min(240px,100%);min-height:88px;margin-top:12px}
+  .today-row .plate{margin-top:12px}
+}
