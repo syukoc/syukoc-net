@@ -1317,3 +1317,19 @@ html[data-time="dawn"] .today-tag,html[data-time="morning"] .today-tag,html[data
 .award-consult{margin:34px 0 0;text-align:center}
 .reception-reassure{margin:18px 0 0;font-size:12.5px;letter-spacing:.06em;color:#4c4842}
 .article-reception{margin-top:26px}
+
+/* 2026-12-22 brushup round4 — 影の濃さ微調整（額.18／札.14／石札.16）と英語小見出しを一段控えめに */
+.today .frame,.work .frame,.award-photo,.artist-room .frame,.chapter .thumb,.gallery figure,.card,.photo img,
+html[data-time] .today .frame,html[data-time] .work .frame,html[data-time] .award-photo{
+  box-shadow:2px 4px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,242,214,.10),inset 0 -1px 0 rgba(0,0,0,.35)}
+html[data-time="dawn"] .today .frame,html[data-time="morning"] .today .frame,html[data-time="day"] .today .frame,
+html[data-time="dawn"] .work .frame,html[data-time="morning"] .work .frame,html[data-time="day"] .work .frame,
+html[data-time="dawn"] .award-photo,html[data-time="morning"] .award-photo,html[data-time="day"] .award-photo{
+  box-shadow:2px 4px 10px rgba(90,74,45,.18),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(120,100,66,.25)}
+.plate,html[data-time="night"] .plate{box-shadow:1px 2px 5px rgba(0,0,0,.14)}
+.reception-plate,.philosophy-bridge,#contact .contact,.award-plate{box-shadow:2px 4px 12px rgba(0,0,0,.16)}
+.num-block .en-t{font-size:13px;opacity:.8}
+@media(max-width:900px){
+  .today .frame,.work .frame,.award-photo,html[data-time] .today .frame,html[data-time] .work .frame,html[data-time] .award-photo{box-shadow:1px 3px 8px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,242,214,.08),inset 0 -1px 0 rgba(0,0,0,.30)}
+  .plate,html[data-time="night"] .plate{box-shadow:1px 2px 4px rgba(0,0,0,.11)}
+}

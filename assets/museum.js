@@ -230,18 +230,21 @@
 setTimeout(function(){document.documentElement.classList.add('trans-ready');},350);
 
 (function(){
-  // スマホ: 本日の一作の写真が見えている間は固定CTAを退かせ、通り過ぎたら出す（作品に重ねない）
-  var frame=document.querySelector('.today .frame');
+  // スマホ: 本日の一作の額／受付札が固定CTAの場所に掛かる間はCTAを退かせ、通り過ぎたら出す（作品・受付文に重ねない）
+  var targets=[document.querySelector('.today .frame'),document.querySelector('.reception-plate')].filter(Boolean);
   var cta=document.querySelector('.consult-fixed');
-  if(!frame || !cta) return;
-  function apply(inView){ document.body.classList.toggle('cta-retreat', !!inView); }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ apply(e.isIntersecting); });
-    },{threshold:0.08});
-    io.observe(frame);
-  } else {
-    function check(){ var r=frame.getBoundingClientRect(); apply(r.bottom>0 && r.top<window.innerHeight); }
-    window.addEventListener('scroll',check,{passive:true}); check();
+  if(!targets.length || !cta) return;
+  function check(){
+    var vh=window.innerHeight, vw=window.innerWidth;
+    // CTAの占有域（右下。退避中の変位に影響されない固定値で判定）
+    var zone={left:vw-176,top:vh-76};
+    var hit=targets.some(function(el){
+      var r=el.getBoundingClientRect();
+      return r.bottom>zone.top && r.top<vh && r.right>zone.left && r.left<vw;
+    });
+    document.body.classList.toggle('cta-retreat', hit);
   }
+  window.addEventListener('scroll',check,{passive:true});
+  window.addEventListener('resize',check,{passive:true});
+  check();
 })();
