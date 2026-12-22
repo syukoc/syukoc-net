@@ -1337,3 +1337,6 @@ html[data-time="dawn"] .award-photo,html[data-time="morning"] .award-photo,html[
 /* 2026-12-23 入口のブランド文字とヘッダーの間に息を空ける */
 @media(max-width:900px){.entrance{padding-top:96px;padding-bottom:28px}}
 @media(min-width:901px){.entrance{padding-top:94px;padding-bottom:32px}}
+
+/* 2026-12-23 SEO: H1をidentity-lineへ移し、見た目は従来のpのまま */
+h1.identity-line{font-weight:400;margin-bottom:1em}
