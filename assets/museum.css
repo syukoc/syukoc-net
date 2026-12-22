@@ -894,3 +894,6 @@ html.trans-ready body::before,html.trans-ready body::after{transition:background
 .audience-early b{font-family:"Zen Old Mincho",serif;font-weight:700;color:var(--ink)}
 .room-head h2 .room-purpose{font-size:.42em;font-weight:400;letter-spacing:.06em;color:var(--muted);vertical-align:middle;white-space:nowrap}
 @media(max-width:900px){.entrance-price{margin-top:10px;font-size:11px}.audience-early{margin-top:26px}.audience-early p{font-size:13px}.room-head h2 .room-purpose{display:block;margin-top:6px;font-size:13px}}
+
+/* 2026-12-22 見出しの文節改行 */
+@media(max-width:560px){.num-block h3{font-size:22px;line-height:1.5}}
