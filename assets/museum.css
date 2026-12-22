@@ -440,8 +440,6 @@ html[data-time="night"] body::after{background:
 .room-head::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(420px,78vw);height:44px;border:1px solid var(--line-brass);border-bottom:none;border-radius:210px 210px 0 0;opacity:.75}
 /* 入口の大理石エントランス強化（昼）／黒の入口（夜） */
 html[data-time="dawn"] .entrance,html[data-time="morning"] .entrance,html[data-time="day"] .entrance{background:
-  linear-gradient(112deg, transparent 40%, rgba(130,122,108,.16) 41.4%, transparent 44%),
-  linear-gradient(64deg, transparent 62%, rgba(130,122,108,.13) 63.4%, transparent 66.5%),
   radial-gradient(ellipse 90% 55% at 50% 0%, #f4f0e6 0%, transparent 62%)}
 html[data-time="night"] .entrance{background:radial-gradient(ellipse 70% 45% at 50% 18%, #1c1712 0%, var(--bg) 66%)}
 /* 季節の壁色 — 壁と額縁の周りだけ */
