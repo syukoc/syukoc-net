@@ -1021,13 +1021,15 @@ html[data-time="night"] body{
 /* 柱: CSS描画から画像へ置き換え。PC（1280px以上）のみ両端に固定、約3分の1は画面外、少し細め */
 @media(min-width:1280px){
   html::before,html::after{
-    content:"";position:fixed;top:78px;bottom:0;z-index:0;pointer-events:none;
+    /* 画面の上端から下端まで途切れなく立てる。台座は下端に合わせ、フッター付近でも隙間を作らない */
+    content:"";position:fixed;top:0;bottom:-2px;z-index:0;pointer-events:none;
     --img-col-w:clamp(96px, calc((100vw - 1180px)*.75), 140px);
     width:var(--img-col-w);
-    background-image:url("img/column-top.webp"), url("img/column-base.webp"), url("img/column-shaft.webp");
+    background-image:url("img/column-top.webp"), url("img/column-base.webp"), url("img/column-shaft.webp"), url("img/column-shaft.webp");
     background-repeat:no-repeat;
-    background-position:0 0, 0 100%, 0 calc(var(--img-col-w)*.54375 - 1px);
-    background-size:100% calc(var(--img-col-w)*.54375), 100% calc(var(--img-col-w)*.39375), 100% calc(100% - var(--img-col-w)*.9375 + 2px);
+    /* 柱頭はヘッダーの下（78px）に置き、柱身を上端まで伸ばして隙間をなくす。柱身は柱頭・台座の下に8pxずつ重ねる */
+    background-position:0 78px, 0 100%, 0 calc(78px + var(--img-col-w)*.54375 - 8px), 0 0;
+    background-size:100% calc(var(--img-col-w)*.54375), 100% calc(var(--img-col-w)*.39375), 100% calc(100% - 78px - var(--img-col-w)*.9375 + 16px), 100% 86px;
     box-shadow:none;
     filter:sepia(.25) brightness(.40) saturate(.70) contrast(1.04) drop-shadow(-16px 0 26px rgba(0,0,0,.7));
   }
