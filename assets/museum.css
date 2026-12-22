@@ -1205,3 +1205,27 @@ html[data-time="night"] .philosophy-bridge::before,html[data-time="night"] #cont
   .plate .c{font-size:9.5px;margin-top:4px}
   .work .plate{width:min(250px,80%);margin-top:10px}
 }
+
+/* 2026-12-22 brushup round1: photo earlier mobile, quieter labels/CTA, readable reception */
+.reception-breakdown{font-size:13.5px;color:#4a463f;letter-spacing:.03em;margin:0 0 12px;font-variant-numeric:tabular-nums;line-height:1.8}
+.reception-more{margin:18px 0 0;text-align:center}
+.room-head .no,.chapter .no{font-size:10px;letter-spacing:.3em;opacity:.72}
+.entrance-area{font-size:12.5px}
+@media(max-width:900px){
+  .entrance{padding:72px 20px 40px}
+  .brand{font-size:clamp(25px,7.4vw,34px)}
+  .brand-rule{margin:8px auto 6px}
+  .museum-name{font-size:clamp(21px,6vw,28px)}
+  .open-guide{margin-top:6px;font-size:12.5px}
+  .identity-line{margin-top:5px;font-size:13px}
+  .offer-lead{margin-top:10px;font-size:clamp(23px,6.6vw,28px);line-height:1.4}
+  .offer-line{margin-top:8px;font-size:14.5px;line-height:1.7}
+  .entrance-price{margin-top:8px;font-size:12px}
+  .today{margin-top:14px}
+  .today-tag{margin-bottom:6px;font-size:12px}
+  .consult-fixed{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:9px 14px;font-size:13px;min-height:44px;box-sizing:border-box}
+  .room-head .no{font-size:9.5px}
+  .room-use{font-size:12.5px}
+}
+.philosophy-bridge{padding:24px 20px}
+.bridge-link{margin-top:0}
