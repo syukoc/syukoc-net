@@ -1229,3 +1229,55 @@ html[data-time="night"] .philosophy-bridge::before,html[data-time="night"] #cont
 }
 .philosophy-bridge{padding:24px 20px}
 .bridge-link{margin-top:0}
+
+/* 2026-12-22 brushup round2 */
+/* PC入口: 文字層を詰め、本日の一作（写真左・案内右）をひと画面に。スマホ不変 */
+@media(min-width:901px){
+  .entrance{min-height:0;padding:88px 22px 44px;justify-content:flex-start}
+  .brand{font-size:34px}
+  .brand-rule{margin:10px auto 8px}
+  .museum-name{font-size:28px}
+  .museum-name small{font-size:10px;margin-top:4px}
+  .open-guide{margin-top:8px;font-size:12px}
+  .identity-line{margin-top:6px;font-size:13.5px}
+  .offer-lead{margin-top:12px;font-size:30px;line-height:1.4}
+  .offer-line{margin-top:8px;font-size:15px;max-width:780px}
+  .offer-line br{display:none}
+  .entrance-price{margin-top:8px}
+  .today-row{margin-top:18px;gap:48px}
+  .today-row .today{width:min(340px,calc(54svh * .72))}
+}
+.today-read{margin:2px 0 0;font-size:13px}
+.today-side .today-read{margin:0}
+/* 素材: 額と写真の間に2pxの暗いマット＋内側影（外寸不変、写真にフィルターなし） */
+.today .frame::after,.work .frame::after,.award-photo::after{content:"";position:absolute;inset:24px;z-index:2;pointer-events:none;border:2px solid #171411;box-shadow:inset 0 0 4px rgba(0,0,0,.35)}
+.award-badge{z-index:3}
+/* 真鍮札の彫り込み（画像は維持、文字の影だけ） */
+.plate .t{text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(45,31,17,.25)}
+.plate .s,.plate .c{text-shadow:0 1px 0 rgba(255,255,255,.16),0 -1px 0 rgba(45,31,17,.20)}
+/* 壁の奥行き: 入口下端にごく薄い内側影だけ（夕の光は不変） */
+.entrance{box-shadow:inset 0 -18px 24px -18px rgba(0,0,0,.18)}
+/* 夜の作品暗転を浅く（明るさのみ、色は変えない） */
+html[data-time="night"] .today img,html[data-time="night"] .work img{filter:brightness(.88)}
+@media(hover:none){html[data-time="night"] .today img,html[data-time="night"] .work img{filter:brightness(.92)}}
+html[data-time="night"] .today.lit img,html[data-time="night"] .work.lit img,html[data-time="night"] .today:hover img,html[data-time="night"] .work:hover img{filter:brightness(1)}
+/* 受付: 対応範囲と複合例、ボタンの小さい添え書き */
+.reception-area{font-size:13.5px;letter-spacing:.06em;color:#4a463f;margin:0 0 12px}
+.reception-example{font-size:14px;color:#3d3a34;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.btn-sub{display:block;font-size:11.5px;font-weight:400;letter-spacing:.04em;opacity:.88;margin-top:2px;line-height:1.3}
+.btn:has(.btn-sub){flex-direction:column;gap:0;padding-top:9px;padding-bottom:9px}
+.entrance-price{font-size:12px}
+/* 英語題名はスマホで一段小さく（日本語題名の約8割） */
+@media(max-width:640px){.plate .t-en{font-size:12px;line-height:1.25}}
+@media(min-width:901px){
+  .entrance{display:block;padding-top:80px}
+  .brand{font-size:30px}
+  .brand-rule{margin:6px auto}
+  .museum-name{font-size:25px;line-height:1.25}
+  .museum-name small{margin-top:2px}
+  .open-guide{display:inline-block;margin:6px 14px 0 0;vertical-align:middle}
+  .identity-line{display:inline-block;margin:6px 0 0;vertical-align:middle}
+  .offer-lead{margin-top:10px;font-size:27px}
+  .today-row{margin-top:12px}
+  .today-tag{margin-bottom:8px}
+}
