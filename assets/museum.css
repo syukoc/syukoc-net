@@ -970,7 +970,7 @@ html[data-time="night"]{--col-hi:rgba(228,208,176,.30);--col-mid:rgba(158,142,11
 }
 
 /* 2026-12-22 画像柱と大理石の壁（ChatGPT生成素材、薄め55%）— 光と質感は壁だけ、作品の上には重ねない */
-/* 壁: 大理石タイル（表示784px、継ぎ目処理済み）に時間帯の色を重ねる。夕の質感は壊さず、筋は控えめに */
+/* 壁: 大理石タイル（表示784px、継ぎ目処理済み）に時間帯の色を重ねる。夕・夜は専用タイル（琥珀／黒）で筋は控えめに */
 body{
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
@@ -1006,15 +1006,15 @@ html[data-time="dusk"] body{
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
     radial-gradient(ellipse 110% 70% at 0% 0%, rgba(255,186,110,.10), transparent 62%),
-    linear-gradient(rgba(40,31,22,.87), rgba(40,31,22,.87)),
-    url("img/wall-marble.webp");
+    linear-gradient(rgba(40,31,22,.25), rgba(40,31,22,.25)),
+    url("img/wall-marble-dusk.webp");
 }
 html[data-time="night"] body{
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
     radial-gradient(ellipse 110% 65% at 50% -8%, rgba(220,190,140,.05), transparent 60%),
-    linear-gradient(rgba(14,13,11,.93), rgba(14,13,11,.93)),
-    url("img/wall-marble.webp");
+    linear-gradient(rgba(14,13,11,.30), rgba(14,13,11,.30)),
+    url("img/wall-marble-night.webp");
 }
 /* 柱: CSS描画から画像へ置き換え。PC（1280px以上）のみ両端に固定、約3分の1は画面外、少し細め */
 @media(min-width:1280px){
