@@ -1167,10 +1167,7 @@ html[data-time="night"] .philosophy-bridge::before,html[data-time="night"] #cont
 @media(min-width:901px){
   /* 本日の一作: 縦写真がひと画面に入る幅に（従来680px→最大500px、画面が低いほど小さく） */
   .today{width:min(520px,100%,calc(66svh * .72));margin-top:34px}
-  /* 展示室: 見出し＋写真＋札がひと画面に収まるよう、列全体の幅を画面の高さで制限 */
-  .room{padding:72px 0 10px}
-  .room-head{margin-bottom:36px}
-  .hang{max-width:clamp(780px,calc((100svh - 410px) / 1.4 * 3 + 72px),1040px);margin:0 auto}
+  /* 展示室（静けさ・浮遊・余韻の間）は元の大きさのまま（2026-12-22 ユーザー訂正） */
   /* 作品集の章: サムネイルを小さくして、章ごとにひと画面で見渡せる形に */
   .chapter{grid-template-columns:min(430px,44svh) minmax(0,1fr);gap:44px;max-width:1020px;margin:0 auto;padding:30px 0}
   /* 章ページのギャラリーも同じ考えで少し小さく */
