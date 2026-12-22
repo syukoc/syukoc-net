@@ -1043,11 +1043,11 @@ html[data-time="night"] body{
 
 /* 2026-12-22 作品札を真鍮プレート画像へ（ChatGPT生成プレート1）— 受賞札・受付札は素材が違うので対象外 */
 /* 9分割: 四隅のネジと縁は固定、中央だけ伸縮。文字は少し大きく濃く、余白を広げてネジから離す */
-.plate{position:relative;isolation:isolate;border:0;border-radius:0;background:none;background-image:none;
+.plate{position:relative;isolation:isolate;border:0;border-radius:0;background:#7a5c2e;background-image:none;
   padding:18px 42px 19px;min-width:min(240px,100%);color:#170d02;
   box-shadow:0 2px 3px rgba(0,0,0,.25),3px 8px 16px rgba(0,0,0,.24)}
 .plate::before{content:"";position:absolute;inset:0;z-index:-1;border:26px solid transparent;
-  border-image-source:url("img/plate-brass2.webp");border-image-slice:34 fill;border-image-repeat:stretch}
+  border-image-source:url("img/plate-brass3.webp");border-image-slice:34 fill;border-image-repeat:stretch}
 .plate .t{font-size:17.5px;font-weight:700;line-height:1.45;color:#170d02;
   text-shadow:0 1px 1px rgba(255,242,210,.55),0 -1px 0 rgba(30,18,4,.35)}
 .plate .s{font-size:14px;font-weight:600;line-height:1.65;color:#241605;margin-top:3px;
