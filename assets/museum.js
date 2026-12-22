@@ -110,7 +110,15 @@
     var dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
     var w=works[dayNum%works.length];
     var img=today.querySelector('img');
-    if(img){ img.src=w[0]; img.alt=w[3]; }
+    if(img){
+      var widths={'quiet-table':1206,'braided':1206,'canele-bright':1206,'strawberries-dream':1206,'warabi':1206,'souffle':848,'basque':1206};
+      var base=w[0].replace('assets/img/','').replace('.webp','');
+      img.src=w[0]; img.alt=w[3];
+      if(widths[base]){
+        img.srcset='assets/img/'+base+'-700.webp 700w, '+w[0]+' '+widths[base]+'w';
+        img.sizes='(max-width:900px) 86vw, 340px';
+      }
+    }
     var t=today.querySelector('.plate .t'); if(t) t.textContent=w[1];
     var sub=today.querySelector('.plate .s'); if(sub) sub.textContent=w[2];
   }
@@ -220,3 +228,20 @@
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 setTimeout(function(){document.documentElement.classList.add('trans-ready');},350);
+
+(function(){
+  // スマホ: 本日の一作の写真が見えている間は固定CTAを退かせ、通り過ぎたら出す（作品に重ねない）
+  var frame=document.querySelector('.today .frame');
+  var cta=document.querySelector('.consult-fixed');
+  if(!frame || !cta) return;
+  function apply(inView){ document.body.classList.toggle('cta-retreat', !!inView); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ apply(e.isIntersecting); });
+    },{threshold:0.08});
+    io.observe(frame);
+  } else {
+    function check(){ var r=frame.getBoundingClientRect(); apply(r.bottom>0 && r.top<window.innerHeight); }
+    window.addEventListener('scroll',check,{passive:true}); check();
+  }
+})();

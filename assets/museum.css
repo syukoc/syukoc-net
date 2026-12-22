@@ -1281,3 +1281,39 @@ html[data-time="night"] .today.lit img,html[data-time="night"] .work.lit img,htm
   .today-row{margin-top:12px}
   .today-tag{margin-bottom:8px}
 }
+
+/* 2026-12-22 brushup round3 — 影の方向統一（光は左上）・小文字コントラスト・CTA退避・文言削減の受け皿 */
+/* 額: 2px 4px 10px .20 を基準に、既存の多層影を置き換える（重ねない）。内側の面取りだけ残す */
+.today .frame,.work .frame,.award-photo,.artist-room .frame,.chapter .thumb,.gallery figure,.card,.photo img,
+html[data-time] .today .frame,html[data-time] .work .frame,html[data-time] .award-photo{
+  box-shadow:2px 4px 10px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,242,214,.10),inset 0 -1px 0 rgba(0,0,0,.35)}
+html[data-time="dawn"] .today .frame,html[data-time="morning"] .today .frame,html[data-time="day"] .today .frame,
+html[data-time="dawn"] .work .frame,html[data-time="morning"] .work .frame,html[data-time="day"] .work .frame,
+html[data-time="dawn"] .award-photo,html[data-time="morning"] .award-photo,html[data-time="day"] .award-photo{
+  box-shadow:2px 4px 10px rgba(90,74,45,.20),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(120,100,66,.25)}
+/* 札: 1px 2px 5px .13。受付・受賞の石札は少し大きく同じ方向 */
+.plate,html[data-time="night"] .plate{box-shadow:1px 2px 5px rgba(0,0,0,.13)}
+.reception-plate,.philosophy-bridge,#contact .contact,.award-plate{box-shadow:2px 4px 12px rgba(0,0,0,.18)}
+/* 壁の内側影はごく薄く（入口下端のみ。展示室の壁際の影は従来どおり無し） */
+.entrance{box-shadow:inset 0 -14px 20px -14px rgba(0,0,0,.08)}
+@media(max-width:900px){
+  .today .frame,.work .frame,.award-photo,html[data-time] .today .frame,html[data-time] .work .frame,html[data-time] .award-photo{box-shadow:1px 3px 8px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,242,214,.08),inset 0 -1px 0 rgba(0,0,0,.30)}
+  .plate,html[data-time="night"] .plate{box-shadow:1px 2px 4px rgba(0,0,0,.10)}
+}
+/* 小さい文字のコントラスト（全帯4.5:1以上）: 料金の目安リンクと本日の一作タグ */
+.entrance-price{opacity:1}
+.entrance-price a{color:#e0bc7a;border-bottom-color:rgba(224,188,122,.55)}
+html[data-time="dusk"] .entrance-price a{color:#f0bc7e;border-bottom-color:rgba(240,188,126,.55)}
+html[data-time="dawn"] .entrance-price a,html[data-time="morning"] .entrance-price a,html[data-time="day"] .entrance-price a{color:#6b5426;border-bottom-color:rgba(107,84,38,.55)}
+.today-tag{color:#f0564a}
+html[data-time="dawn"] .today-tag,html[data-time="morning"] .today-tag,html[data-time="day"] .today-tag{color:#a8231b}
+/* スマホ: 本日の一作が見えている間、固定CTAは退く（作品に重ねない）。通り過ぎたら現れる */
+@media(max-width:900px){
+  .consult-fixed{transition:opacity .45s ease,transform .45s ease,visibility 0s}
+  body.cta-retreat .consult-fixed{opacity:0;transform:translateY(18px);pointer-events:none;visibility:hidden;transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+}
+/* 文言削減の受け皿 */
+.news-more{margin:14px 0 0}
+.award-consult{margin:34px 0 0;text-align:center}
+.reception-reassure{margin:18px 0 0;font-size:12.5px;letter-spacing:.06em;color:#4c4842}
+.article-reception{margin-top:26px}
