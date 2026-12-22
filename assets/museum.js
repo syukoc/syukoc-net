@@ -231,9 +231,11 @@ setTimeout(function(){document.documentElement.classList.add('trans-ready');},35
 
 (function(){
   // スマホ: 本日の一作の額／受付札が固定CTAの場所に掛かる間はCTAを退かせ、通り過ぎたら出す（作品・受付文に重ねない）
+  // 初期表示・画像/フォント読込後のレイアウト確定・往復スクロールのすべてで再判定する
   var targets=[document.querySelector('.today .frame'),document.querySelector('.reception-plate')].filter(Boolean);
   var cta=document.querySelector('.consult-fixed');
   if(!targets.length || !cta) return;
+  var state=null;
   function check(){
     var vh=window.innerHeight, vw=window.innerWidth;
     // CTAの占有域（右下。退避中の変位に影響されない固定値で判定）
@@ -242,9 +244,27 @@ setTimeout(function(){document.documentElement.classList.add('trans-ready');},35
       var r=el.getBoundingClientRect();
       return r.bottom>zone.top && r.top<vh && r.right>zone.left && r.left<vw;
     });
-    document.body.classList.toggle('cta-retreat', hit);
+    if(hit!==state){ state=hit; document.body.classList.toggle('cta-retreat', hit); }
   }
-  window.addEventListener('scroll',check,{passive:true});
-  window.addEventListener('resize',check,{passive:true});
+  var ticking=false;
+  function queue(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){ ticking=false; check(); }); }
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue,{passive:true});
+  window.addEventListener('orientationchange',queue);
+  window.addEventListener('load',check);
+  document.addEventListener('DOMContentLoaded',check);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+  // 画像の読込で額の位置が動いても追随する
+  targets.forEach(function(el){
+    el.querySelectorAll('img').forEach(function(img){
+      if(!img.complete) img.addEventListener('load',check,{once:true});
+    });
+  });
+  if('ResizeObserver' in window){
+    var ro=new ResizeObserver(queue);
+    ro.observe(document.body);
+  }
   check();
+  // レイアウト確定前の初期判定を補う（点滅防止のため状態変化時のみ切替）
+  [100,350,800].forEach(function(ms){ setTimeout(check,ms); });
 })();
