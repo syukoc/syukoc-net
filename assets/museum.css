@@ -1087,3 +1087,19 @@ html[data-time="night"] .today .frame::before,html[data-time="night"] .work .fra
 /* 2026-12-22 横構図の柑橘: 額の中の余白は全時間帯で黒マットに（朝・昼の生成りマット指定より優先） */
 html[data-time] .work .frame.matte{background-color:#000;background-image:none}
 html[data-time] .work .frame.matte img{background:#000}
+
+/* 2026-12-22 夕・夜トップの暗さと柱、昼の影の修正 */
+/* 入口の不透明な暗い背景が壁の大理石と両端の柱を覆っていた。入口は柔らかい光だけにして壁を見せる */
+html[data-time="dusk"] .entrance{background:radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255,196,120,.14), transparent 62%)}
+html[data-time="night"] .entrance{background:radial-gradient(ellipse 80% 50% at 50% 8%, rgba(255,232,196,.08), transparent 64%)}
+/* 壁際の内側影（入口・展示室）は昼も含め全時間帯で消す。壁の大理石が主役で、影の帯は浮く */
+.entrance,.room{box-shadow:none}
+/* 柱は夕・夜でも気配が見える明るさに。昼の見え方は変えず、落とす影だけ弱める */
+@media(min-width:1280px){
+  html::before,html::after{filter:sepia(.18) brightness(.58) saturate(.78) contrast(1.02) drop-shadow(-12px 0 20px rgba(0,0,0,.45))}
+  html[data-time="dawn"]::before,html[data-time="dawn"]::after{filter:sepia(.14) brightness(.92) saturate(.88) drop-shadow(-12px 0 18px rgba(90,74,45,.18))}
+  html[data-time="morning"]::before,html[data-time="morning"]::after{filter:sepia(.05) brightness(.97) saturate(.90) drop-shadow(-12px 0 18px rgba(80,72,58,.18))}
+  html[data-time="day"]::before,html[data-time="day"]::after{filter:brightness(.985) saturate(.92) drop-shadow(-12px 0 18px rgba(80,72,58,.20))}
+  html[data-time="dusk"]::before,html[data-time="dusk"]::after{filter:sepia(.30) saturate(1.08) brightness(.90) hue-rotate(-6deg) drop-shadow(-12px 0 20px rgba(0,0,0,.35))}
+  html[data-time="night"]::before,html[data-time="night"]::after{filter:sepia(.18) brightness(.58) saturate(.78) contrast(1.02) drop-shadow(-12px 0 20px rgba(0,0,0,.45))}
+}
