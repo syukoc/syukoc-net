@@ -193,3 +193,30 @@
   });
 })();
 
+
+(function(){
+  // スマホ目次 — 館内案内の札（2026-12-22）。閉時はvisibility:hiddenでタップを吸わない
+  var header=document.getElementById('header');
+  if(!header || header.querySelector('.toc-btn')) return;
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='toc-btn'; btn.textContent='目次';
+  btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','tocPanel');
+  var panel=document.createElement('nav');
+  panel.className='toc-panel'; panel.id='tocPanel'; panel.setAttribute('aria-label','館内案内');
+  var title=document.createElement('div'); title.className='toc-title'; title.textContent='館内案内';
+  panel.appendChild(title);
+  [['トップ','/'],['作品','/collections/'],['想い','/philosophy/'],['料金','/services/'],['プロフィール','/who-is-syukoc/'],['読み物','/%E8%AA%AD%E3%81%BF%E7%89%A9/'],['お問い合わせ','/contact/']].forEach(function(pair){
+    var a=document.createElement('a'); a.textContent=pair[0]; a.href=pair[1]; panel.appendChild(a);
+  });
+  header.appendChild(btn); header.appendChild(panel);
+  function close(){ panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  panel.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+  document.addEventListener('click',function(e){ if(!header.contains(e.target)) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+setTimeout(function(){document.documentElement.classList.add('trans-ready');},350);

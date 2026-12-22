@@ -811,3 +811,69 @@ html[data-time="morning"]{--muted:#565752}
 .price small{font-size:12.5px}
 .min-box .big{font-size:26px;font-variant-numeric:tabular-nums}
 .example .calc{line-height:1.7;font-variant-numeric:tabular-nums}
+
+/* ============ サナータナ見直し（2026-12-22）— 色と文字の層を引き、情報の顔を揃える ============ */
+/* 候補2 CTAは深紅（主）とゴースト（副）の2顔。金は入口の展示室へ1か所だけ。LINE緑は相談ページ最終だけ */
+.btn-primary{background:var(--brand-red-deep);color:#fff;border:1px solid #c03a2e}
+.btn-primary:hover{background:#bc2f24}
+.btn-line{background:var(--brand-red-deep);color:#fff;border:1px solid #c03a2e}
+.btn-line:hover{background:#bc2f24}
+.btn-line::before{content:"";width:8px;height:8px;border-radius:50%;background:#06c755;flex:0 0 auto}
+.btn-line-final{background:#06c755;border-color:#06c755}
+.btn-line-final:hover{background:#05b34c}
+.btn-line-final::before{background:#fff}
+.btn-dark{border:1px solid rgba(236,228,211,.4);color:var(--ink);background:rgba(0,0,0,.18)}
+html[data-time="dawn"] .btn-dark,html[data-time="morning"] .btn-dark,html[data-time="day"] .btn-dark{border-color:rgba(33,28,20,.35);background:transparent}
+.reception-plate .btn-line{box-shadow:0 6px 18px rgba(60,30,20,.25)}
+/* 候補5 欧文ラベルは標識だけ。字間を詰め脇役に戻す */
+.label{letter-spacing:.18em;font-size:11px;opacity:.9}
+.page-hero .eyebrow{letter-spacing:.22em}
+.room-head .no{letter-spacing:.24em}
+.logo small{letter-spacing:.18em}
+/* 候補7 季節色・部屋色を弱め、真鍮と光の色温度を主役に */
+html[data-season="spring"] .room-head::before{border-color:rgba(196,150,130,.34)}
+html[data-season="summer"] .room-head::before{border-color:rgba(150,160,150,.32)}
+html[data-season="autumn"] .room-head::before{border-color:rgba(190,145,95,.38)}
+html[data-season="winter"] .room-head::before{border-color:rgba(160,158,148,.34)}
+section[aria-label*="静けさ"] .frame{background-image:linear-gradient(rgba(205,180,135,.08),rgba(205,180,135,.08))}
+section[aria-label*="浮遊"] .frame{background-image:linear-gradient(rgba(165,175,180,.07),rgba(165,175,180,.07))}
+section[aria-label*="余韻"] .frame{background-image:linear-gradient(rgba(198,158,125,.08),rgba(198,158,125,.08))}
+.today .frame{background-image:linear-gradient(rgba(205,180,135,.06),rgba(205,180,135,.06))}
+/* 候補3 入口の文字層を減らし、本日の一作を早く */
+.entrance{padding:118px 22px 56px}
+.open-guide{margin-top:16px}
+.identity-line{margin-top:14px}
+.today{margin-top:40px}
+@media(max-width:900px){
+  .entrance{min-height:0;padding:104px 20px 44px;justify-content:flex-start}
+  .brand{font-size:clamp(27px,8vw,40px)}
+  .brand-rule{margin:18px auto 14px}
+  .museum-name{font-size:clamp(22px,6.4vw,32px)}
+  .today{margin-top:32px}
+  .entrance-actions{margin-top:28px}
+}
+/* 候補4 FAQの群見出しと具体例の段落分け */
+.faq-group{font-family:"Zen Old Mincho",serif;font-size:15px;font-weight:700;letter-spacing:.18em;color:var(--gold);margin:34px 0 2px}
+.faq-group:first-child{margin-top:10px}
+.example-for{color:var(--muted);font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+/* 候補1 トップの橋の文と受賞リンク */
+.philosophy-bridge{text-align:center}
+.philosophy-bridge h3{margin-bottom:18px}
+.philosophy-bridge p{max-width:640px;margin:0 auto}
+.bridge-link{margin-top:20px}
+.award-more{margin-top:18px}
+/* 候補8 スマホ目次 — 館内案内の札。閉時は完全に隠しタップを吸わない */
+.toc-btn{display:none}
+.toc-panel{display:none}
+@media(max-width:900px){
+  .toc-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border:1px solid var(--line-brass);border-radius:999px;background:transparent;color:var(--ink);font-family:inherit;font-size:13px;letter-spacing:.14em;cursor:pointer;flex:0 0 auto}
+  .toc-panel{display:block;position:absolute;top:calc(100% + 10px);right:16px;min-width:210px;padding:14px 18px;background:var(--surface);border:1px solid var(--line-brass);border-radius:4px;box-shadow:0 18px 44px rgba(0,0,0,.35);visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+  .toc-panel.open{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .25s ease,transform .25s ease}
+  .toc-panel .toc-title{font-size:11px;letter-spacing:.24em;color:var(--gold);margin-bottom:8px}
+  .toc-panel a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;letter-spacing:.08em;border-bottom:1px solid var(--line);color:var(--ink)}
+  .toc-panel a:last-child{border-bottom:0}
+}
+/* 初回表示で壁色が暗から移ろう間に文字が読めなくなるのを防ぐ（朝の可読性） */
+body,body::before,body::after{transition:none}
+html.trans-ready body{transition:background 2.5s cubic-bezier(.4,0,.2,1)}
+html.trans-ready body::before,html.trans-ready body::after{transition:background 2.5s cubic-bezier(.4,0,.2,1),opacity 2.5s cubic-bezier(.4,0,.2,1)}
