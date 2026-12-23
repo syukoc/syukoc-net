@@ -1340,3 +1340,9 @@ html[data-time="dawn"] .award-photo,html[data-time="morning"] .award-photo,html[
 
 /* 2026-12-23 SEO: H1をidentity-lineへ移し、見た目は従来のpのまま */
 h1.identity-line{font-weight:400;margin-bottom:1em}
+
+/* 2026-12-23 本日の一作の札を作品の中心へ（PCのみ。today-rowの左寄せで札が左端に寄っていた） */
+@media(min-width:901px){
+  .today-row .today{text-align:center}
+  .today-row .plate{display:block;width:fit-content;max-width:100%;margin:12px auto 0;text-align:center}
+}
