@@ -1351,3 +1351,12 @@ h1.identity-line{font-weight:400;margin-bottom:1em}
 /* stretchだと素材の中央(554x314)が札の形に合わせて伸縮し、縦長の札ほど模様が縦長になる */
 .reception-plate::before,.philosophy-bridge::before,#contact .contact::before,.award-plate::before{
   border-image-repeat:round round}
+
+/* 2026-12-23 石板をChatGPT生成の札サイズ素材へ。継ぎ目・引き伸ばしなし、全面coverで中央切り取り */
+.reception-plate,.philosophy-bridge,#contact .contact,.award-plate{background:#b8ab98}
+.reception-plate::before,.philosophy-bridge::before,#contact .contact::before,.award-plate::before{
+  border:0;border-image:none;background-repeat:no-repeat;background-position:center;background-size:cover}
+.reception-plate::before{background-image:url("img/stone-reception.webp")}
+.philosophy-bridge::before{background-image:url("img/stone-philosophy.webp")}
+#contact .contact::before{background-image:url("img/stone-wide.webp")}
+.award-plate::before{background-image:url("img/stone-award.webp")}
