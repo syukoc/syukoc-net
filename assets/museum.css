@@ -1346,3 +1346,8 @@ h1.identity-line{font-weight:400;margin-bottom:1em}
   .today-row .today{text-align:center}
   .today-row .plate{display:block;width:fit-content;max-width:100%;margin:12px auto 0;text-align:center}
 }
+
+/* 2026-12-23 石板の模様が縦に伸びる問題: 中央・辺を引き伸ばさず繰り返して自然な比率に */
+/* stretchだと素材の中央(554x314)が札の形に合わせて伸縮し、縦長の札ほど模様が縦長になる */
+.reception-plate::before,.philosophy-bridge::before,#contact .contact::before,.award-plate::before{
+  border-image-repeat:round round}
