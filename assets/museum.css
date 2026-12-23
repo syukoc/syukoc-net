@@ -1360,3 +1360,31 @@ h1.identity-line{font-weight:400;margin-bottom:1em}
 .philosophy-bridge::before{background-image:url("img/stone-philosophy.webp")}
 #contact .contact::before{background-image:url("img/stone-wide.webp")}
 .award-plate::before{background-image:url("img/stone-award.webp")}
+
+/* 2026-12-23 石板のネジ切れ・大きさのばらつき対策:
+   背景はネジと真鍮ラインを含まない石質感だけにし、ラインとネジはCSSで札の内側に描く。
+   札の縦横比が変わっても切れず、全ての札でネジ径10pxに揃う。
+   時間帯の色味は従来どおり::beforeの石素材だけに掛かり、ラインとネジは一定。 */
+.reception-plate::before{background-image:url("img/stone-tex-reception.webp")}
+.philosophy-bridge::before{background-image:url("img/stone-tex-philosophy.webp")}
+#contact .contact::before{background-image:url("img/stone-tex-wide.webp")}
+.award-plate::before{background-image:url("img/stone-tex-award.webp")}
+.reception-plate::after,.philosophy-bridge::after,#contact .contact::after,.award-plate::after{
+  content:"";position:absolute;inset:12px;z-index:2;pointer-events:none;
+  border:1px solid rgba(146,110,52,.72);
+  box-shadow:inset 0 0 0 1px rgba(255,240,200,.16),inset 0 1px 2px rgba(70,52,24,.14);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(115deg,transparent 42%,rgba(62,42,14,.82) 46% 57%,transparent 61%),
+    linear-gradient(115deg,transparent 42%,rgba(62,42,14,.82) 46% 57%,transparent 61%),
+    linear-gradient(115deg,transparent 42%,rgba(62,42,14,.82) 46% 57%,transparent 61%),
+    linear-gradient(115deg,transparent 42%,rgba(62,42,14,.82) 46% 57%,transparent 61%),
+    radial-gradient(circle at 35% 30%,#f3d894 0 16%,#c49a4a 42%,#7c5a22 78%,#4f3a16 100%),
+    radial-gradient(circle at 35% 30%,#f3d894 0 16%,#c49a4a 42%,#7c5a22 78%,#4f3a16 100%),
+    radial-gradient(circle at 35% 30%,#f3d894 0 16%,#c49a4a 42%,#7c5a22 78%,#4f3a16 100%),
+    radial-gradient(circle at 35% 30%,#f3d894 0 16%,#c49a4a 42%,#7c5a22 78%,#4f3a16 100%);
+  background-size:7px 7px,7px 7px,7px 7px,7px 7px,10px 10px,10px 10px,10px 10px,10px 10px;
+  background-position:
+    2.5px 2.5px,calc(100% - 9.5px) 2.5px,2.5px calc(100% - 9.5px),calc(100% - 9.5px) calc(100% - 9.5px),
+    1px 1px,calc(100% - 11px) 1px,1px calc(100% - 11px),calc(100% - 11px) calc(100% - 11px);
+}
