@@ -1399,3 +1399,25 @@ h1.identity-line{font-weight:400;margin-bottom:1em}
   .entrance .entrance-actions{margin-top:22px}
   .entrance .entrance-area{margin-top:14px;font-size:12px}
 }
+
+/* 2027-01-01 小さい手直し（構成の基礎: 同じ役割は同じ顔、小さい文字も読める濃さに） */
+/* アンカー先が固定ヘッダーに隠れないように */
+html{scroll-padding-top:96px}
+/* 昼帯の小さい文字: mutedとgoldを一段濃く（壁の色は不変） */
+html[data-time="day"]{--muted:#5f5748}
+html[data-time="dawn"],html[data-time="morning"],html[data-time="day"]{--gold:#7a5c22;--gold-2:#6b4f1c}
+/* 夜帯の小さい文字: muted系を一段明るく（壁の色は不変） */
+html[data-time="night"]{--muted:#b8a98f;--ink-2:#d8cbb2;--gold:#d9b57c;--gold-2:#e8c98f}
+/* 理念プレートの余白を受付プレートに揃える（石は質感のみ） */
+.philosophy-bridge{padding:46px 34px}
+.bridge-link{margin-top:18px}
+@media(max-width:560px){.philosophy-bridge{padding:40px 24px}}
+/* 受賞リスト: スマホでは結果を次の行へ（PCの右揃えは維持） */
+@media(max-width:640px){
+  .award-list li{flex-direction:column;gap:2px}
+  .award-list li span:last-child{white-space:normal}
+}
+/* 相談ページのLINEボタンも他ページと同じ深紅＋緑の点に */
+.btn-line-final{background:var(--brand-red-deep);border-color:#c03a2e}
+.btn-line-final:hover{background:#bc2f24}
+.btn-line-final::before{background:#06c755}
