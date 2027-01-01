@@ -1421,3 +1421,51 @@ html[data-time="night"]{--muted:#b8a98f;--ink-2:#d8cbb2;--gold:#d9b57c;--gold-2:
 .btn-line-final{background:var(--brand-red-deep);border-color:#c03a2e}
 .btn-line-final:hover{background:#bc2f24}
 .btn-line-final::before{background:#06c755}
+
+/* 2027-01-01 料金の表と相談ページの引き算（構成の基礎: 対応を一目で、主役は1つ） */
+/* 共通の料金表: 左に内容、右に金額。金額は右揃えで桁を揃える */
+.price-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.price-table caption{text-align:left;font-size:13px;letter-spacing:.08em;margin:0 0 8px}
+.price-table th{font-weight:500;text-align:left;padding:10px 12px 10px 0;line-height:1.6;vertical-align:top}
+.price-table td{text-align:right;white-space:nowrap;padding:10px 0 10px 12px;line-height:1.6;vertical-align:top}
+/* トップ受付: 石プレートの中で表だけ左揃え、見出しとボタンは中央のまま */
+.reception-price-table{max-width:480px;margin:6px auto 4px;color:#2f2c28}
+.reception-price-table caption{color:#4c4842}
+.reception-price-table th,.reception-price-table td{border-bottom:1px solid rgba(80,70,58,.28);font-size:15.5px}
+.reception-price-table td{font-family:"Zen Old Mincho",serif;font-size:17px}
+.reception-price-table .price-table-example th,.reception-price-table .price-table-example td{border-bottom:0;color:#4c4842;font-size:14px}
+.reception-price-table .price-table-example td{font-size:15px}
+.reception-breakdown{margin-top:10px}
+.reception-conditions{margin:18px auto 24px;max-width:560px}
+.reception-conditions .reception-area{margin:0 0 10px}
+.reception-conditions .reception-note{margin:0 0 10px;line-height:1.85}
+.reception-conditions .reception-reassure{margin:0}
+/* 料金ページ: 撮影料・機材費・最低料金を同じ表の行に。説明は全幅、金額は右 */
+.price-table-main{margin-top:28px}
+.price-table-main .price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start;padding:22px}
+.price-table-main .price{margin-top:2px;text-align:right;white-space:nowrap;font-family:"Zen Old Mincho",serif}
+.price-row-minimum{background:rgba(150,116,47,.08)}
+.price-row-minimum .price{font-size:28px}
+.price-conditions{margin-top:18px}
+@media(max-width:640px){
+  .price-table-main .price-row{display:block;padding:20px}
+  .price-table-main .price{margin-top:10px;text-align:right}
+  .reception-price-table th,.reception-price-table td{font-size:14.5px}
+  .reception-price-table td{font-size:16px}
+}
+/* 具体例: 計算は小さな表、最終金額だけ大きく右に揃える */
+.example-table{margin-top:6px}
+.example-table th,.example-table td{border-bottom:1px solid var(--line);font-size:13.5px;padding:7px 8px 7px 0;color:var(--ink-2)}
+.example-table td{padding-right:0;font-family:"Zen Old Mincho",serif;font-size:15px;color:var(--ink)}
+.example-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.example-total span{font-size:13px;color:var(--muted)}
+.example-total strong{font-family:"Zen Old Mincho",serif;font-size:26px;font-weight:700;white-space:nowrap}
+/* 相談ページ: LINEを主役に、確認はボタンの下に小さく、フォーム送信は一段弱く */
+.contact-line-action{margin:26px 0 8px}
+.contact-check{margin:22px 0 8px}
+.contact-check-lead{font-size:13.5px;letter-spacing:.06em;color:var(--muted);margin:0}
+.contact-check .note-list{margin-top:10px}
+.contact-check-note{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin:14px 0 0}
+.contact-form-lead{font-size:14px;color:var(--muted);margin:8px 0 0}
+.btn-submit-quiet{background:transparent;color:var(--ink);border:1px solid var(--line-brass)}
+.btn-submit-quiet:hover{border-color:var(--gold);color:var(--ink)}

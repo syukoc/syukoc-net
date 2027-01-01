@@ -71,7 +71,7 @@
 </script>
 <meta name="google-site-verification" content="us7a9GE7_CIHOHsXaf1vhZFBxDh8U48A8EWt_XyC5-M">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/museum.css?v=70">
+<link rel="stylesheet" href="assets/museum.css?v=71">
 </head>
 <body>
 <header class="header" id="header">
@@ -201,16 +201,25 @@
       <div class="reception-plate">
         <div class="label">Reception — 受付（撮影のご相談・料金目安）</div>
         <h2><span class="nb">撮影のご相談と、</span><span class="nb">料金の目安</span></h2>
-        <p class="reception-area">名古屋市内は出張無料　／　全国から郵送撮影も対応（送料はお客様のご負担）</p>
-        <p class="reception-price">目安（税込）　単品1〜2品 ¥18,000　／　単品3品 ¥19,000より　／　単品5品 ¥25,000より</p>
+        <table class="price-table reception-price-table">
+          <caption>目安（税込）</caption>
+          <tbody>
+            <tr><th scope="row">単品 1〜2品</th><td>¥18,000</td></tr>
+            <tr><th scope="row">単品 3品</th><td>¥19,000より</td></tr>
+            <tr><th scope="row">単品 5品</th><td>¥25,000より</td></tr>
+            <tr class="price-table-example"><th scope="row">例）集合1カット＋単品2品</th><td>¥23,000より</td></tr>
+          </tbody>
+        </table>
         <p class="reception-breakdown">内訳 — 単品 ¥3,000より／品　集合・スタイリング ¥7,000より／カット　機材費 ¥10,000</p>
-        <p class="reception-example">例）集合1カット＋単品2品　¥23,000より</p>
-        <p class="reception-note">料金は時間ではなく、品数と内容で決まります<br>市外への出張は別途ご相談ください<br>撮影内容や予算が決まっていなくても大丈夫です。まずはご相談ください</p>
+        <div class="reception-conditions">
+          <p class="reception-area">名古屋市内は出張無料　／　全国から郵送撮影も対応（送料はお客様のご負担）</p>
+          <p class="reception-note">料金は時間ではなく、品数と内容で決まります<br>市外への出張は別途ご相談ください<br>撮影内容や予算が決まっていなくても大丈夫です。まずはご相談ください</p>
+          <p class="reception-reassure">返信は通常2日以内／納品は基本2週間以内</p>
+        </div>
         <div class="reception-actions">
           <a class="btn btn-line" href="https://lin.ee/RTCfIxx" target="_blank" rel="noopener"><span>公式LINEで相談する<small class="btn-sub">写真を送って相談</small></span></a>
           <a class="btn btn-ghost" href="contact/"><span>フォームで相談する<small class="btn-sub">メールでやり取り</small></span></a>
         </div>
-        <p class="reception-reassure">返信は通常2日以内／納品は基本2週間以内</p>
         <p class="reception-more"><a class="link-arrow" href="services/#price">料金の詳しいご案内へ →</a></p>
       </div>
     </section>

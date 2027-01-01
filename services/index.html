@@ -49,7 +49,7 @@
 </script>
 <meta name="google-site-verification" content="us7a9GE7_CIHOHsXaf1vhZFBxDh8U48A8EWt_XyC5-M">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/museum.css?v=70">
+<link rel="stylesheet" href="../assets/museum.css?v=71">
 </head>
 <body>
 <header class="header solid" id="header">
@@ -85,8 +85,7 @@
     <section class="section">
       <h2 class="h2" id="price">料金について</h2>
       <p class="lead">料金は、撮影時間ではなく、撮影する品数と内容をもとに計算します。表示価格は税込です。</p>
-      <div class="price-layout">
-        <div class="price-main">
+      <div class="price-main price-table-main">
           <div class="price-row">
             <div><h3>単品撮影</h3><p>無地の背景で、料理だけを撮ります。1品につき2カット、光の組み替えはありません</p></div>
             <div class="price">¥3,000〜 <small>/ 品</small></div>
@@ -103,46 +102,38 @@
             <div><h3>合成する撮影</h3><p>浮かせる・舞わせるなど、合成を使って撮る撮影</p></div>
             <div class="price">¥7,000〜 <small>/ カット</small></div>
           </div>
-        </div>
-        <div>
-          <div class="min-box">
-            <div style="font-size:12px;letter-spacing:.18em;opacity:.8">MINIMUM</div>
-            <div class="big">最低料金 ¥18,000〜</div>
-            <p>撮影料と機材費の合計が ¥18,000 未満の場合は、最低料金 ¥18,000 が適用されます</p>
+          <div class="price-row">
+            <div><h3>機材費</h3><p>撮影料に加えて、別途頂戴します</p></div>
+            <div class="price">¥10,000</div>
           </div>
-          <ul class="note-list">
-            <li>別途、機材費として ¥10,000 を頂戴します</li>
-            <li>出張料金が別途掛かります（名古屋市内は無料）</li>
-            <li>納品は基本的に撮影から2週間以内　急ぎの場合はご相談ください</li>
-            <li>撮影のご相談は、公式LINEからお気軽にどうぞ</li>
-          </ul>
-        </div>
+          <div class="price-row price-row-minimum">
+            <div><h3>最低料金</h3><p>撮影料と機材費の合計が ¥18,000 未満の場合は、最低料金 ¥18,000 が適用されます</p></div>
+            <div class="price">¥18,000〜</div>
+          </div>
       </div>
+      <ul class="note-list price-conditions">
+        <li>出張料金が別途掛かります（名古屋市内は無料）</li>
+        <li>納品は基本的に撮影から2週間以内　急ぎの場合はご相談ください</li>
+        <li>撮影のご相談は、公式LINEからお気軽にどうぞ</li>
+      </ul>
 
       <h3 class="h3">料金の具体例</h3>
       <div class="cols3">
-        <article class="example"><h3>例1 — お菓子1品・通常2カット</h3><p class="calc">撮影 ¥3,000 ＋ 機材費 ¥10,000 ＝ ¥13,000</p><p>→ 最低額が適用され ¥18,000</p><p class="example-for">こんな方に — 初めての撮影や、看板商品を1品だけ撮りたい方に</p></article>
-        <article class="example"><h3>例2 — お菓子・パン5品・通常2カットずつ</h3><p class="calc">撮影 5品 × ¥3,000 ＝ ¥15,000 ＋ 機材費 ¥10,000</p><p>＝ ¥25,000</p><p class="example-for">こんな方に — メニューやEC用に、数品をまとめて撮りたい方に</p></article>
-        <article class="example"><h3>例3 — 3品・うち2カットをスタイリング撮影で</h3><p class="calc">撮影 3品 × ¥3,000 ＝ ¥9,000 ＋ スタイリング 2カット × ¥7,000 ＝ ¥14,000 ＋ 機材費 ¥10,000</p><p>＝ ¥33,000</p><p class="example-for">こんな方に — 印象に残る一枚で、商品の顔を作りたい方に</p></article>
+        <article class="example"><h3>例1 — お菓子1品・通常2カット</h3><table class="price-table example-table"><tbody><tr><th scope="row">撮影料</th><td>¥3,000</td></tr><tr><th scope="row">機材費</th><td>¥10,000</td></tr><tr><th scope="row">合計</th><td>¥13,000</td></tr></tbody></table><p class="example-total"><span>最低額が適用され</span><strong>¥18,000</strong></p><p class="example-for">こんな方に — 初めての撮影や、看板商品を1品だけ撮りたい方に</p></article>
+        <article class="example"><h3>例2 — お菓子・パン5品・通常2カットずつ</h3><table class="price-table example-table"><tbody><tr><th scope="row">撮影料　5品 × ¥3,000</th><td>¥15,000</td></tr><tr><th scope="row">機材費</th><td>¥10,000</td></tr></tbody></table><p class="example-total"><span>合計</span><strong>¥25,000</strong></p><p class="example-for">こんな方に — メニューやEC用に、数品をまとめて撮りたい方に</p></article>
+        <article class="example"><h3>例3 — 3品・うち2カットをスタイリング撮影で</h3><table class="price-table example-table"><tbody><tr><th scope="row">撮影料　3品 × ¥3,000</th><td>¥9,000</td></tr><tr><th scope="row">スタイリング　2カット × ¥7,000</th><td>¥14,000</td></tr><tr><th scope="row">機材費</th><td>¥10,000</td></tr></tbody></table><p class="example-total"><span>合計</span><strong>¥33,000</strong></p><p class="example-for">こんな方に — 印象に残る一枚で、商品の顔を作りたい方に</p></article>
       </div>
       <p style="color:var(--muted);font-size:13px;margin-top:16px">※ 具体例も目安です。実際の金額は、撮影内容を確認したうえでのお見積りで決まります。</p>
 
       <h3 class="h3">よくある質問</h3>
       <div class="faq">
-        <h4 class="faq-group">料金</h4>
-        <details><summary>出張料金はかかりますか</summary><p>出張料金が別途掛かります（名古屋市内は無料）。</p></details>
-        <details><summary>1品だけでもお願いできますか</summary><p>はい。1品のみの撮影でも、一式で最低料金 ¥18,000 から承ります。</p></details>
-        <details><summary>何品からお願いできますか</summary><p>1品から承ります。撮影料と機材費の合計が ¥18,000 未満の場合は、最低料金 ¥18,000 が適用されます。品数が多いほど、1品あたりの負担は軽くなります。</p></details>
-        <details><summary>スタイリングはお願いできますか</summary><p>はい。プロップ（小物）や環境を作ってのスタイリング撮影は、1カット ¥7,000 から承ります。浮遊や合成などの表現も可能です。</p></details>
         <h4 class="faq-group">進め方</h4>
-        <details><summary>納品までどのくらいかかりますか</summary><p>基本的に撮影から2週間以内です。お急ぎの場合はご相談ください。</p></details>
         <details><summary>撮影内容や予算が決まっていなくても相談できますか</summary><p>はい。料理の名前と撮りたい時期だけでも大丈夫です。内容を確認して、お見積もりをご案内します。</p></details>
         <details><summary>名古屋市外への出張はできますか</summary><p>はい。出張料金として、お見積もりに含めてご案内します（名古屋市内は無料）。遠方の場合は、商品をお送りいただくお預かり撮影もご相談ください。</p></details>
         <details><summary>写真はどこまで使えますか</summary><p>利用範囲は、お客様ごとにご相談のうえ決めています。使いたい場所を先にお知らせください。</p></details>
         <details><summary>修正はできますか</summary><p>撮影時に写真を確認していただきます。納品後に気になるところがあれば、お知らせください。内容によりご相談のうえ対応します。</p></details>
         <details><summary>日程変更はできますか</summary><p>空き状況によりますが、ご相談ください。</p></details>
         <details><summary>納品の形式は</summary><p>JPEGで、ご希望のサイズでお送りします。RAWでの納品をご希望の場合はご相談ください。別途料金が掛かります。</p></details>
-        <details><summary>相談はどこからできますか</summary><p>公式LINEからお気軽にどうぞ。撮影したい商品とご希望の時期をお送りください。</p></details>
         <h4 class="faq-group">お預かり・立ち会い</h4>
         <details><summary>商品を送っての撮影はできますか</summary><p>はい。商品を郵送でお預かりする撮影は全国対応です。郵送料はお客様負担となります。壊れやすいものは、緩衝材などで包んでお送りください。返送の方法は、ご相談の際に決めます。</p></details>
         <details><summary>冷蔵・冷凍の商品を送れますか</summary><p>可能です。送り方と到着日は、ご相談のうえ決めましょう。</p></details>
