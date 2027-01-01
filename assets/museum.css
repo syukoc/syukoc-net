@@ -1372,3 +1372,30 @@ h1.identity-line{font-weight:400;margin-bottom:1em}
 #contact .contact::before{background-image:url("img/stone-tex-wide.webp")}
 .award-plate::before{background-image:url("img/stone-tex-award.webp")}
 /* 2026-12-23 ユーザー希望で真鍮ラインとネジは無し。石の模様だけ */
+
+/* 2027-01-01 入口の引き算（構成の基礎: 主役は「美味しい写真、撮りませんか」＋本日の一作）
+   brand・光の美術館・職業名は添えに落とし、開館案内・料金目安・入口内相談ボタン・読み物リンクはHTMLから削除 */
+.entrance .brand{font-size:26px;letter-spacing:.12em}
+.entrance .brand-rule{width:min(300px,56vw);margin:10px auto 8px}
+.entrance .museum-name{font-size:21px;letter-spacing:.3em;font-weight:700}
+.entrance .museum-name small{font-size:9.5px;margin-top:5px}
+.entrance h1.identity-line{font-size:12.5px;letter-spacing:.14em;color:var(--muted);margin:10px 0 0;font-weight:400}
+.entrance .offer-lead{margin-top:22px;font-size:clamp(30px,4.6vw,42px)}
+.entrance .offer-line{margin-top:12px}
+@media(min-width:901px){
+  .entrance{padding-top:88px}
+  .entrance .today-row{margin-top:26px}
+}
+@media(max-width:900px){
+  .entrance{padding-top:90px;padding-bottom:26px}
+  .entrance .brand{font-size:22px}
+  .entrance .brand-rule{margin:8px auto 6px}
+  .entrance .museum-name{font-size:18px}
+  .entrance .museum-name small{font-size:9px;margin-top:4px}
+  .entrance h1.identity-line{font-size:12px;margin-top:8px}
+  .entrance .offer-lead{margin-top:16px;font-size:28px;line-height:1.45}
+  .entrance .offer-line{margin-top:10px;font-size:14.5px;line-height:1.75}
+  .entrance .today-row{margin-top:16px}
+  .entrance .entrance-actions{margin-top:22px}
+  .entrance .entrance-area{margin-top:14px;font-size:12px}
+}
